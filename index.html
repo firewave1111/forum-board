@@ -41,7 +41,7 @@ button:disabled{opacity:.5;cursor:default}
 .st.進行中{background:var(--key);color:#fff}.st.已完成{background:var(--okbg);color:var(--ok)}.st.待協調,.st.late{background:var(--redbg);color:var(--red)}
 /* 階段條 */
 .ph{margin-top:28px;position:relative}
-.ph .r{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:center;min-height:30px;font-size:14px}
+.ph .r{display:grid;grid-template-columns:205px minmax(0,1fr);gap:14px;align-items:center;min-height:30px;font-size:14px}
 .trk{position:relative;height:100%;min-height:30px}
 .bar{position:absolute;top:7px;height:16px;background:#ffffff40;border-radius:2px;overflow:hidden;min-width:5px}
 .bar i{position:absolute;inset:0 auto 0 0;background:#fff}
@@ -90,7 +90,7 @@ dialog form{padding:22px}
 .end{display:flex;gap:10px;justify-content:flex-end}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:4px;z-index:9;max-width:90vw}
 [hidden]{display:none!important}
-@media(max-width:800px){.cols,.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.count{text-align:left}.ph .r{grid-template-columns:136px minmax(0,1fr);gap:8px;font-size:13px}.g{min-width:760px}.g .r{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:800px){.cols,.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.count{text-align:left}.ph .r{grid-template-columns:150px minmax(0,1fr);gap:8px;font-size:13px}.g{min-width:760px}.g .r{grid-template-columns:190px minmax(0,1fr)}}
 @media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ls .r{grid-template-columns:minmax(0,1fr) 118px;gap:2px 10px;padding-left:0}.ls .r>button{grid-column:1/-1}.ls .r .chip{grid-row:2}.ls .r .dt{grid-row:3;font-size:14px}.ls .r select{grid-row:2/4;grid-column:2}.figs .big{font-size:23px}.stack td{font-size:15px}.f{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack .cat td{padding:6px 8px}.stack .cat td:empty,.stack td:empty{display:none}}
 </style>
 </head>
@@ -102,6 +102,7 @@ dialog form{padding:22px}
    <div class="me"><button type="button" id="who">我是誰？</button><button type="button" id="share">複製分享連結</button><span id="sync" class="sm" role="status"></span></div></div>
   <div class="count"><span>距離活動</span><br><b id="days">–</b> <span>天</span></div>
  </div>
+ <div class="ph" id="phases"></div>
 </header>
 <nav aria-label="分頁" hidden><div id="tabs"></div></nav>
 <p id="load" class="band">正在讀取共用資料…</p>
@@ -161,6 +162,10 @@ function head(){
  $('title').textContent=m.name||'台馬租賃經營高峰論壇';
  $('sub').textContent=`${ev.replaceAll('-','/')}（${'日一二三四五六'[new Date(ev+'T00:00:00Z').getUTCDay()]}）${m.time||''}　${m.pax||100} 人　完成 ${done(S.tasks)} / ${S.tasks.length} 項任務`;
  $('days').textContent=Math.max(0,dn(ev)-dn(today()));
+ const v=X(today()),e=X(ev),months=['2027-01-01','2027-02-01','2027-03-01','2027-04-01'];
+ $('phases').innerHTML=`<div class="r"><span></span><div class="ax">${months.map(d=>`<span style="left:${X(d)}%">${+d.slice(5,7)} 月</span>`).join('')}</div></div>`+(m.phases||[]).map(p=>{
+  const a=S.tasks.filter(t=>phase(t)===p.n);if(!a.length)return'';const s=a.map(t=>t.start).filter(Boolean).sort()[0],f=a.map(t=>t.end).filter(Boolean).sort().pop();
+  return`<div class="r"><span>${esc(p.name)}　${done(a)}/${a.length}</span><div class="trk"><i class="vl" style="left:${v}%"></i><i class="vl ev" style="left:${e}%"></i><div class="bar" style="left:${X(s)}%;width:${X(f)-X(s)+100/TN}%" title="${md(s)}–${md(f)}"><i style="width:${done(a)/a.length*100}%"></i></div></div></div>`}).join('')+`<div class="r"><span></span><div class="ax"><span style="left:${v}%">今天</span><span style="left:${e}%;transform:translateX(-50%)">活動日 ${md(ev)}</span></div></div>`;
 }
 const soon=t=>t.status!=='已完成'&&!late(t)&&t.end&&dn(t.end)-dn(today())<=14;
 const when=s=>{const d=new Date(s);return isNaN(d)?'':`${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
@@ -171,7 +176,7 @@ function tasks(){
  $('att').innerHTML=[['late','已逾期',cnt(late)],['待協調','待協調',cnt(t=>t.status==='待協調')],['soon','兩週內到期',cnt(soon)]].map(([k,n,c])=>`<button type="button" data-fs="${k}" aria-pressed="${$('fS').value===k}">${n} ${c}</button>`).join('')+(un?`<button type="button" data-fc="none" aria-pressed="${fc==='none'}">公司待指派 ${un}</button>`:'');
  const q=$('q').value.trim().toLowerCase(),c=fc,s=$('fS').value,ev=S.meta?.date||'2027-03-27';
  const a=S.tasks.filter(t=>(!q||(t.wbs+' '+t.name+' '+t.out).toLowerCase().includes(q))&&(!c||(c==='none'?!own(t):own(t)===c))&&(!s||(s==='late'?late(t):s==='soon'?soon(t):t.status===s)));
- $('list').hidden=mode!=='list';$('gantt').hidden=$('gn').hidden=mode==='list';$('mode').textContent=mode==='list'?'看時間軸':'看清單';
+ $('list').hidden=mode!=='list';$('gantt').hidden=$('gn').hidden=mode==='list';$('mode').textContent=mode==='list'?'看任務時間軸':'看清單';
  if(mode==='list'){$('list').innerHTML=(S.meta?.phases||[]).map(p=>{const b=a.filter(t=>phase(t)===p.n);return b.length?`<h3>${esc(p.name)}<span class="sm mut">${done(b)}/${b.length}</span></h3>`+b.map(t=>`<div class="r"><button type="button" data-task="${esc(t.id)}">${esc(t.wbs)}　${esc(t.name)}</button>${chip(own(t))}<span class="dt ${late(t)?'red':'mut'}">${t.time?esc(t.time):(late(t)?'逾期 ':'')+md(t.end)+' 前'}</span><select data-st="${esc(t.id)}" class="${cls(t)}" aria-label="${esc(t.name)} 狀態"${canW?'':' disabled'}>${opt(same(ST),t.status)}</select></div>`).join(''):''}).join('')||'<p class="mut">沒有符合條件的任務，請放寬篩選。</p>';return}
  const vl=`<i class="vl" style="left:${X(today())}%"></i><i class="vl ev" style="left:${X(ev)}%"></i>`;let h='';
  for(const p of S.meta?.phases||[]){const b=a.filter(t=>phase(t)===p.n);if(!b.length)continue;
@@ -194,7 +199,7 @@ function team(){$('v-team').innerHTML=`<h2>哪一組由哪家公司負責</h2><p
 const V={tasks,reports,budget,team};
 function render(){head();V[tab]();$('pGo').disabled=!canW}
 let rq=0;const later=()=>{if(!ready||rq)return;const ae=document.activeElement;if(ae?.dataset?.st||ae?.dataset?.gco){ae.addEventListener('blur',()=>setTimeout(later),{once:true});return}rq=setTimeout(()=>{rq=0;render()},30)};
-function route(k){if(TABS[k])tab=k;$('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<a href="#" data-tab="${k}"${k===tab?' aria-current="page"':''}>${n}</a>`).join('');for(const k in TABS)$('v-'+k).hidden=k!==tab;if(ready)render()}
+function route(k){if(TABS[k])tab=k;$('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<a href="#" data-tab="${k}"${k===tab?' aria-current="page"':''}>${n}</a>`).join('');for(const k in TABS)$('v-'+k).hidden=k!==tab;$('phases').hidden=tab!=='tasks';if(ready)render()}
 
 const F=(l,i,h,w)=>`<label${w?' class="w"':''}>${l}${h.replace(/^<(\w+)/,`<$1 id="${i}"`)}</label>`;
 const inp=(v,ty='text')=>`<input type="${ty}" value="${esc(v)}">`;

@@ -289,6 +289,7 @@ $('gF').addEventListener('submit',async e=>{e.preventDefault();const c=$('gC').v
 $('kF').addEventListener('submit',async e=>{e.preventDefault();const t=$('kT').value.trim();if(!t)return;$('kB').disabled=true;$('kM').textContent='正在確認金鑰…';
  try{const a=await call('access.json',{},t);if(!a.ok)throw ghErr(a.status);const j=await a.json(),obj=JSON.parse(td.decode(un(j.content)));obj.tok=await seal(dk,te.encode(t));const r=await putF('access.json',obj,j.sha,'啟用編輯',t);if(!r.ok)throw r.status===403||r.status===404?{say:'這把金鑰沒有寫入權限，請確認只選了 forum-board-data，且 Contents 為 Read and write'}:ghErr(r.status);
   tok=t;canW=true;etag='';$('kT').value='';$('kM').textContent='';$('setup').hidden=true;toast('已啟用，大家可以開始編輯');later();tick()}catch(x){console.error(x);$('kM').textContent=x.say||'連線失敗，請稍後再試'}$('kB').disabled=false});
+addEventListener("hashchange",()=>{const n=norm(location.hash.slice(1));if(n&&n!==ls.get("code"))location.reload()});
 (async()=>{const c=norm(location.hash.slice(1))||ls.get('code');if(!c){show(false);$('gate').hidden=false;return}$('load').hidden=false;try{await enter(c)}catch(x){show(false);$('gM').textContent=x.say||'連線失敗，請重新整理後再試';if(x.bad)ls.set('code','')}})();
 }
 </script>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>台馬論壇協作看板</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0d1020,#eef1fb);--mut:light-dark(#555c74,#a4adc8);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d3daf0,#2a3353);--key:#1240e0;--link:light-dark(#1240e0,#9db4ff);--red:light-dark(#c4123f,#ff8aa3);--redbg:light-dark(#ffe6ec,#40101f);--ok:light-dark(#0a7048,#6fdcae);--okbg:light-dark(#def5ea,#0d3526);
+--fs:light-dark(#8a3ffc,#c3a0ff);--yj:light-dark(#00748c,#5fd3ea);--pe:light-dark(#b35300,#ffb066);--qj:light-dark(#1240e0,#9db4ff);--no:light-dark(#6b7287,#98a1bb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(16px,calc((100vw - 1240px)/2))}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0;font-weight:700}
+h2{font-size:22px;line-height:1.25;margin:0 0 14px;font-weight:700}
+h3{font-size:17px;margin:0;font-weight:700}
+p{margin:0}
+.mut{color:var(--mut)}.sm{font-size:14px}
+header{background:var(--key);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:end}
+.count{text-align:right;line-height:1}.count b{font-size:clamp(60px,9vw,104px);font-weight:600;letter-spacing:-.03em}.count span{font-size:17px}
+.me{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;font-size:15px}
+.me button{color:#0d1020;background:#fff}
+.me select,.me input{background:#fff;color:#0d1020;border-color:#fff;width:auto;max-width:170px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;overflow-x:auto;padding:0 max(16px,calc((100vw - 1240px)/2))}
+nav a{flex:none;padding:13px 16px;color:var(--mut);text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--key)}
+button,select,input,textarea{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:8px 12px;font-size:16px}
+textarea{width:100%;min-height:88px;resize:vertical}
+button{cursor:pointer;font-weight:500}button.go{background:var(--key);border-color:var(--key);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ff5c8a;outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;color:var(--c,var(--mut));font-weight:500}
+.chip::before{content:"";width:10px;height:10px;border-radius:2px;background:currentColor}
+.st{display:inline-block;font-size:14px;padding:1px 9px;border-radius:3px;white-space:nowrap;background:var(--zone);color:var(--mut)}
+.st.進行中{background:var(--key);color:#fff}.st.已完成{background:var(--okbg);color:var(--ok)}.st.待協調,.st.late{background:var(--redbg);color:var(--red)}
+/* 階段條 */
+.ph{margin-top:28px;position:relative}
+.ph .r{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:center;min-height:30px;font-size:14px}
+.trk{position:relative;height:100%;min-height:30px}
+.bar{position:absolute;top:7px;height:16px;background:#ffffff40;border-radius:2px;overflow:hidden;min-width:5px}
+.bar i{position:absolute;inset:0 auto 0 0;background:#fff}
+.vl{position:absolute;top:0;bottom:0;width:2px;background:#ff8fb0}.vl.ev{background:#fff}
+.ax{position:relative;height:24px;font-size:13px}.ax span{position:absolute;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cols>div{background:var(--bg);padding:16px}
+.big{font-size:34px;font-weight:600;line-height:1.1}
+.pb{height:8px;background:var(--zone);margin:10px 0;border-radius:2px;overflow:hidden}.pb i{display:block;height:100%;background:var(--c,var(--key))}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+.zone{background:var(--zone)}
+.li{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:11px 0;font-weight:400}
+.li:hover{color:var(--link)}.li .m{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:14px;color:var(--mut);margin-top:3px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
+.bar2 input[type=search]{flex:1 1 180px}
+.scroll{overflow-x:auto}
+.g{min-width:940px;position:relative}
+.g .r{display:grid;grid-template-columns:330px minmax(0,1fr);border-top:1px solid var(--line);min-height:44px}
+.g .n{position:sticky;left:0;background:var(--bg);z-index:2;border:0;border-radius:0;text-align:left;padding:7px 10px 7px 0;font-size:15px;line-height:1.35;font-weight:400}
+.g .n small{display:flex;gap:10px;font-size:13px;color:var(--mut);align-items:center;flex-wrap:wrap}
+.g .h{font-weight:700;background:var(--zone)}.g .h .n{background:var(--zone);font-weight:700;padding-left:8px}
+.g .t{position:relative;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/17))}
+.g .b{position:absolute;top:12px;height:20px;border-radius:2px;background:var(--c);opacity:.38;min-width:7px}
+.g .b.進行中{opacity:1}.g .b.已完成{opacity:1;background:var(--ok)}.g .b.late,.g .b.待協調{opacity:1;background:var(--red)}
+.g .d{position:absolute;top:11px;font-size:13px;white-space:nowrap;color:var(--mut);padding:0 6px}
+.g .vl{background:#ff5c8a;z-index:1}.g .vl.ev{background:var(--key)}
+table{width:100%;border-collapse:collapse}th{font-size:14px;text-align:left;color:var(--mut);font-weight:500}th,td{padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}.num{text-align:right;white-space:nowrap}
+tr.cat td{background:var(--zone);font-weight:700;padding-left:8px}
+td button{min-height:44px}
+.post{border-top:1px solid var(--line);padding:14px 0}.post p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:24px}
+.note{background:var(--zone);padding:14px 16px;margin-bottom:18px}
+dialog{border:0;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);border-radius:6px}
+dialog::backdrop{background:#0a0d18aa}
+dialog form{padding:22px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.f label{font-size:14px;color:var(--mut);display:block}.f .w{grid-column:1/-1}.f input,.f select,.f textarea{width:100%;color:var(--ink);margin-top:4px}
+.end{display:flex;gap:10px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:4px;z-index:9;max-width:90vw}
+[hidden]{display:none!important}
+@media(max-width:800px){.cols,.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.count{text-align:left}.ph .r{grid-template-columns:136px minmax(0,1fr);gap:8px;font-size:13px}.g{min-width:760px}.g .r{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:600px){.figs .big{font-size:23px}.stack td{font-size:15px}.f{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack .cat td{padding:6px 8px}.stack .cat td:empty,.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<section id="gate" class="band" hidden style="background:var(--key);color:#fff;min-height:100vh"><h1>台馬論壇協作看板</h1><p style="margin:14px 0 20px;max-width:34em">輸入公司的編輯碼即可檢視與修改。這台裝置會記住，下次不用再輸入。</p><form id="gF" class="bar2"><input id="gC" type="password" autocomplete="off" aria-label="公司編輯碼" placeholder="公司編輯碼" style="background:#fff;color:#0d1020;flex:0 1 340px"><button id="gB" style="background:#fff;color:#1240e0">進入</button></form><p id="gM" role="alert"></p></section>
+<header class="band" hidden>
+ <div class="top">
+  <div><h1 id="title">台馬租賃經營高峰論壇</h1><p id="sub" style="margin-top:8px">&nbsp;</p>
+   <div class="me"><b id="meCo"></b><label for="meName">姓名</label><input id="meName" maxlength="20" placeholder="修改時會記錄"><span id="sync" class="sm" role="status"></span><button type="button" id="out">登出</button></div></div>
+  <div class="count"><span>距離活動</span><br><b id="days">–</b> <span>天</span></div>
+ </div>
+ <div class="ph" id="phases"></div>
+</header>
+<nav aria-label="分頁" hidden><div id="tabs"></div></nav>
+<p id="load" class="band">正在讀取共用資料…</p>
+<section id="setup" class="band zone" hidden><h2>啟用編輯（只需設定一次）</h2><p style="max-width:44em">目前只能檢視。看板擁有者到 GitHub 建立一把只能修改資料庫 forum-board-data 的金鑰，貼到下方後，四家公司就能開始編輯。金鑰會加密後才存放。</p>
+<ol style="max-width:44em"><li><a style="color:var(--link)" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=forum-board&amp;description=forum-board-data&amp;expires_in=150&amp;contents=write">開啟 GitHub 建立金鑰頁面</a></li><li>Repository access 選 Only select repositories，只勾 forum-board-data</li><li>Permissions 確認 Contents 為 Read and write，其他不用開</li><li>按 Generate token，複製後貼到這裡</li></ol>
+<form id="kF" class="bar2"><input id="kT" type="password" autocomplete="off" aria-label="GitHub 金鑰" placeholder="github_pat_…" style="flex:0 1 420px"><button class="go" id="kB">啟用</button></form><p id="kM" role="alert"></p></section>
+<main id="main" hidden>
+ <section id="v-overview"></section>
+ <section id="v-tasks" class="band" hidden>
+  <div class="bar2"><input type="search" id="q" placeholder="搜尋任務或編號" aria-label="搜尋任務">
+   <select id="fCo" aria-label="公司"></select><select id="fG" aria-label="組別"></select>
+   <select id="fS" aria-label="狀態"><option value="">全部狀態</option><option>未開始</option><option>進行中</option><option>待協調</option><option>已完成</option><option value="late">已逾期</option></select></div>
+  <p class="sm mut" style="margin-bottom:10px">點任務名稱可更新狀態、日期與回報。粉紅線是今天，藍線是活動日；紅色條表示逾期或待協調。</p>
+  <div id="gantt" class="scroll"></div>
+ </section>
+ <section id="v-reports" class="band" hidden>
+  <div class="two">
+   <div><h2>回報與修改紀錄</h2>
+    <div class="bar2"><select id="rCo" aria-label="公司"></select><select id="rK" aria-label="類型"></select><button id="copy" type="button">複製本週摘要</button></div>
+    <div id="feed"></div></div>
+   <form id="post"><h2>發布回報</h2>
+    <div class="f" style="margin-top:0"><label class="w">類型<select id="pK"></select></label>
+    <label class="w">相關任務<select id="pT"></select></label>
+    <label class="w">內容<textarea id="pX" maxlength="2000" placeholder="目前進度、下一步、需要誰配合、何時前回覆"></textarea></label></div>
+    <button class="go" id="pGo">發布</button></form>
+  </div>
+ </section>
+ <section id="v-budget" class="band" hidden></section>
+ <section id="v-team" class="band" hidden></section>
+</main>
+<dialog id="dlg" aria-labelledby="dT"><form id="dF"></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COS={fs:'Five Senses',yj:'遠居',pe:'Propeasy',qj:'全居'},ST=['未開始','進行中','待協調','已完成'],KIND=['進度回報','資訊更新','需要協調','決議'],LOG='修改紀錄';
+const TABS={overview:'總覽',tasks:'時程與任務',reports:'回報與修改紀錄',budget:'預算',team:'分工與窗口'};
+const S={tasks:[],groups:[],budget:[],posts:[],meta:null};let db=null,canW=true,dlg=null,tab='overview',ready=false;
+const ls={get(k){try{return localStorage.getItem('fb-'+k)||''}catch{return''}},set(k,v){try{localStorage.setItem('fb-'+k,v)}catch{}}};
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date;return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dn=s=>Date.parse(s+'T00:00:00Z')/864e5,md=s=>s?+s.slice(5,7)+'/'+ +s.slice(8,10):'未定',money=n=>'NT$'+Math.round(+n||0).toLocaleString('en-US');
+const opt=(o,v,first)=>(first!=null?`<option value="">${first}</option>`:'')+Object.entries(o).map(([k,n])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(n)}</option>`).join('');
+const same=a=>Object.fromEntries(a.map(x=>[x,x]));
+const grp=id=>S.groups.find(g=>g.id===id)||{},own=t=>COS[t.co]?t.co:COS[grp(t.group).co]?grp(t.group).co:'';
+const chip=c=>`<span class="chip" style="--c:var(--${COS[c]?c:'no'})">${COS[c]||'公司待指派'}</span>`;
+const late=t=>t.status!=='已完成'&&t.end&&t.end<today(),stale=t=>t.status==='未開始'&&t.start&&t.start<today()&&!late(t);
+const cls=t=>ST.includes(t.status)?t.status:'未開始';
+const st=t=>late(t)?`<span class="st late">逾期 ${dn(today())-dn(t.end)} 天</span>`:`<span class="st ${cls(t)}">${cls(t)}</span>`;
+const T0=dn('2026-12-21'),TN=119,X=s=>Math.max(0,Math.min(100,(dn(s)-T0)/TN*100));
+const phase=t=>+String(t.wbs).split('.')[0];
+let tt;const toast=m=>{const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,4200)};
+const done=a=>a.filter(t=>t.status==='已完成').length;
+const row=t=>`<button type="button" class="li" data-task="${esc(t.id)}">${esc(t.wbs)}　${esc(t.name)}<span class="m">${st(t)}${chip(own(t))}<span>${md(t.start)}–${md(t.end)}</span></span></button>`;
+
+function head(){
+ const m=S.meta||{},ev=m.date||'2027-03-27',n=dn(ev)-dn(today());
+ $('title').textContent=m.name||'台馬租賃經營高峰論壇';
+ $('sub').textContent=`${ev.replaceAll('-','/')}（${'日一二三四五六'[new Date(ev+'T00:00:00Z').getUTCDay()]}）${m.time||''}　${m.pax||100} 人　完成 ${done(S.tasks)} / ${S.tasks.length} 項任務`;
+ $('days').textContent=Math.max(0,n);
+ const v=X(today()),e=X(ev),months=['2027-01-01','2027-02-01','2027-03-01','2027-04-01'];
+ $('phases').innerHTML=`<div class="r"><span></span><div class="ax">${months.map(d=>`<span style="left:${X(d)}%">${+d.slice(5,7)} 月</span>`).join('')}</div></div>`+(m.phases||[]).map(p=>{
+  const a=S.tasks.filter(t=>phase(t)===p.n);if(!a.length)return'';const s=a.map(t=>t.start).filter(Boolean).sort()[0],f=a.map(t=>t.end).filter(Boolean).sort().pop();
+  return`<div class="r"><span>${esc(p.name)}</span><div class="trk"><i class="vl" style="left:${v}%"></i><i class="vl ev" style="left:${e}%"></i><div class="bar" style="left:${X(s)}%;width:${X(f)-X(s)+100/TN}%" title="${md(s)}–${md(f)}"><i style="width:${done(a)/a.length*100}%"></i></div></div></div>`}).join('')+`<div class="r"><span></span><div class="ax"><span style="left:${v}%">今天</span><span style="left:${e}%;transform:translateX(-50%)">活動日 ${md(ev)}</span></div></div>`;
+}
+function overview(){
+ const h=today(),soon=S.tasks.filter(t=>t.status!=='已完成'&&(late(t)||t.status==='待協調'||(t.start<=h||t.end)&&dn(t.end)-dn(h)<=14)).sort((a,b)=>a.end<b.end?-1:a.end>b.end?1:a.ord-b.ord);
+ const ask=S.posts.filter(p=>p.kind==='需要協調'&&!p.done),un=S.groups.filter(g=>!COS[g.co]).length;
+ const card=(k,n)=>{const a=S.tasks.filter(t=>own(t)===k),l=a.filter(late).length,b=a.filter(t=>t.status==='待協調').length,nx=a.filter(t=>t.status!=='已完成').sort((x,y)=>x.end<y.end?-1:1)[0],last=S.posts.find(p=>p.co===k);
+  return`<div style="--c:var(--${k})"><h3>${chip(k)}</h3><p style="margin-top:8px"><span class="big">${done(a)}</span> / ${a.length} 項完成</p><div class="pb"><i style="width:${a.length?done(a)/a.length*100:0}%"></i></div>
+  <p class="sm">${a.length?`進行中 ${a.filter(t=>t.status==='進行中').length}　待協調 ${b}　逾期 ${l}`:'尚未指派組別'}</p><p class="sm mut">${nx?'下一個期限 '+md(nx.end)+'　'+esc(nx.name):''}</p><p class="sm mut">${last?'最近回報 '+esc(when(last.at)):'還沒有回報'}</p></div>`};
+ $('v-overview').innerHTML=`<div class="band">${un?`<div class="note bar2"><span style="flex:1 1 260px">還有 ${un} 個組別沒有指定負責公司，指定後任務會自動歸到各公司。</span><a href="#team" style="color:var(--link)">前往指定</a></div>`:''}<h2>四方進度</h2><div class="cols">${Object.entries(COS).map(([k,n])=>card(k,n)).join('')}</div></div>
+ <div class="band zone"><div class="two"><div><h2>兩週內要完成或已卡住的任務</h2>${soon.slice(0,12).map(row).join('')||'<p class="mut">目前沒有。</p>'}</div>
+ <div><h2>待協調事項</h2>${ask.map(post).join('')||'<p class="mut">目前沒有待協調事項。需要別家公司配合時，在「回報與修改紀錄」選「需要協調」。</p>'}<h2 style="margin-top:28px">最新回報</h2>${S.posts.slice(0,5).map(post).join('')||'<p class="mut">還沒有回報。</p>'}</div></div></div>`;
+}
+const when=s=>{const d=new Date(s);return isNaN(d)?'':`${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function post(p){const t=S.tasks.find(x=>x.id===p.task);return`<div class="post"><div class="bar2" style="margin:0;gap:4px 12px">${chip(p.co)}<span class="sm">${esc(p.who)}</span><span class="st ${p.kind==='需要協調'&&!p.done?'late':''}">${esc(p.kind)}${p.done?'・已解決'+(p.doneBy?'（'+esc(p.doneBy)+'）':''):''}</span><span class="sm mut">${esc(when(p.at))}</span></div><p>${esc(p.text)}</p>${t?`<p class="sm mut">${esc(t.wbs)}　${esc(t.name)}</p>`:''}${p.kind==='需要協調'?`<button type="button" class="sm" data-solve="${esc(p.id)}"${canW?'':' disabled'}>${p.done?'重新開啟':'標記已解決'}</button>`:''}</div>`}
+function tasks(){
+ const q=$('q').value.trim().toLowerCase(),c=$('fCo').value,g=$('fG').value,s=$('fS').value,ev=S.meta?.date||'2027-03-27';
+ const a=S.tasks.filter(t=>(!q||(t.wbs+' '+t.name+' '+t.out).toLowerCase().includes(q))&&(!c||(c==='none'?!own(t):own(t)===c))&&(!g||t.group===g)&&(!s||(s==='late'?late(t):t.status===s)));
+ const vl=`<i class="vl" style="left:${X(today())}%"></i><i class="vl ev" style="left:${X(ev)}%"></i>`;let h='';
+ for(const p of S.meta?.phases||[]){const b=a.filter(t=>phase(t)===p.n);if(!b.length)continue;
+  h+=`<div class="r h"><div class="n">${esc(p.name)}　<span class="mut sm">${done(b)}/${b.length}</span></div><div class="t">${vl}</div></div>`+b.map(t=>{const l=X(t.start),e=X(t.end)+100/TN,lf=e>84;
+  return`<div class="r"><button type="button" class="n" data-task="${esc(t.id)}">${esc(t.wbs)}　${esc(t.name)}<small>${st(t)}${chip(own(t))}<span>${esc(grp(t.group).name)}</span></small></button><div class="t" style="--c:var(--${own(t)||'no'})">${vl}<i class="b ${late(t)?'late':cls(t)}" style="left:${l}%;width:${Math.max(.6,e-l)}%"></i><span class="d" style="${lf?`right:${100-l}%`:`left:${e}%`}">${t.time?esc(t.time):md(t.start)+(t.end!==t.start?'–'+md(t.end):'')}</span></div></div>`}).join('')}
+ const ax=[];for(let i=0;i<17;i+=2){const d=new Date((T0+i*7)*864e5);ax.push(`<span style="left:${i/17*100}%">${d.getUTCMonth()+1}/${d.getUTCDate()}</span>`)}
+ const sc=$('gantt').scrollLeft;$('gantt').innerHTML=h?`<div class="g"><div class="r" style="border:0;min-height:26px"><div class="n sm mut" style="padding:0">共 ${a.length} 項</div><div class="ax">${ax.join('')}</div></div>${h}</div>`:'<p class="mut">沒有符合條件的任務，請放寬篩選。</p>';$('gantt').scrollLeft=sc;
+}
+function reports(){const c=$('rCo').value,k=$('rK').value,a=S.posts.filter(p=>(!c||p.co===c)&&(!k||p.kind===k));
+ $('feed').innerHTML=a.map(post).join('')||'<p class="mut">還沒有符合條件的回報。</p>';
+ const v=$('pT').value;if(document.activeElement!==$('pT')){$('pT').innerHTML=opt({},'','不指定任務')+S.tasks.map(t=>`<option value="${esc(t.id)}">${esc(t.wbs)}　${esc(t.name)}</option>`).join('');$('pT').value=v}}
+function budget(){
+ const sum=(a,k)=>a.reduce((n,b)=>n+(+b[k]||0),0),B=S.budget,plan=sum(B,'plan'),base=sum(B,'base'),act=sum(B,'actual'),cats=[...new Set(B.map(b=>b.cat))],mx=Math.max(1,...cats.map(c=>sum(B.filter(b=>b.cat===c),'base')));
+ $('v-budget').innerHTML=`<h2>${S.meta?.pax||100} 人規格預算 ${money(plan)}，比原編列${plan<=base?'少':'多'} ${money(Math.abs(base-plan))}</h2>
+ <div class="figs"><div><p class="mut sm">原編列（150 人）</p><p class="big">${money(base)}</p></div><div><p class="mut sm">調整後</p><p class="big">${money(plan)}</p></div><div><p class="mut sm">已支出</p><p class="big">${money(act)}</p></div><div><p class="mut sm">尚可動支</p><p class="big">${money(plan-act)}</p></div></div>
+ <div style="margin-bottom:28px">${cats.map(c=>{const a=B.filter(b=>b.cat===c),p=sum(a,'plan'),x=sum(a,'actual');return`<div style="margin-bottom:12px"><div class="sm" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(c)}</b><span>${money(p)}　占 ${plan?(p/plan*100).toFixed(1):0}%　已支出 ${money(x)}</span></div><div class="pb" style="margin:5px 0;width:${sum(a,'base')/mx*100}%;position:relative"><i style="width:${p/(sum(a,'base')||1)*100}%;opacity:.45"></i><i style="position:absolute;top:0;width:${Math.min(100,x/(sum(a,'base')||1)*100)}%;${x>p?'background:var(--red)':''}"></i></div></div>`}).join('')}<p class="sm mut">淺色為調整後預算，深色為已支出，灰底為原編列。</p></div>
+ <table class="stack"><thead><tr><th>細項</th><th>編列依據</th><th>付款公司</th><th class="num">原編列</th><th class="num">調整後</th><th class="num">實際支出</th><th></th></tr></thead><tbody>${cats.map(c=>`<tr class="cat"><td colspan="7">${esc(c)}</td></tr>`+B.filter(b=>b.cat===c).map(b=>`<tr><td data-l="細項">${esc(b.item)}</td><td data-l="編列依據" class="sm">${esc(b.basis)}${b.vendor?`<br><span class="mut">${esc(b.vendor)}</span>`:''}</td><td data-l="付款公司" class="sm">${COS[b.payer]?chip(b.payer):'未定'}</td><td data-l="原編列" class="num mut">${money(b.base)}</td><td data-l="調整後" class="num"${b.plan!==b.base?' style="color:var(--link);font-weight:600"':''}>${money(b.plan)}</td><td data-l="實際支出" class="num"${+b.actual>+b.plan?' style="color:var(--red)"':''}>${b.actual==null?'未填':money(b.actual)}</td><td data-l="編輯"><button type="button" data-bud="${esc(b.id)}" aria-label="編輯${esc(b.item)}"${canW?'':' disabled'}>編輯</button></td></tr>`).join('')).join('')}</tbody></table>`}
+function team(){$('v-team').innerHTML=`<h2>組別分工與公司窗口</h2><p class="mut" style="margin-bottom:18px;max-width:42em">每組指定一家負責公司，底下任務會一起歸過去；個別任務要換公司，可在任務裡單獨指定。</p>
+ <table class="stack"><thead><tr><th>組別</th><th>負責公司</th><th>窗口</th><th>主要職責</th><th>交付成果</th><th class="num">進度</th><th></th></tr></thead><tbody>${S.groups.map(g=>{const a=S.tasks.filter(t=>t.group===g.id);return`<tr><td data-l="組別" style="white-space:nowrap"><b>${esc(g.name)}</b></td><td data-l="負責公司">${chip(g.co)}</td><td data-l="窗口" class="sm">${esc(g.lead)||'未填'}${g.contact?'<br>'+esc(g.contact):''}</td><td data-l="主要職責" class="sm">${esc(g.duty)}</td><td data-l="交付成果" class="sm">${esc(g.out)}</td><td data-l="進度" class="num">${done(a)}/${a.length}</td><td data-l="編輯"><button type="button" data-grp="${esc(g.id)}"${canW?'':' disabled'}>編輯</button></td></tr>`}).join('')}</tbody></table>`}
+const V={overview,tasks,reports,budget,team};
+function render(){head();V[tab]();$('pGo').disabled=!canW}
+let rq=0;const later=()=>{if(!ready||rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})};
+function route(){const h=location.hash.slice(1);tab=TABS[h]?h:'overview';$('tabs').innerHTML=Object.entries(TABS).map(([k,n])=>`<a href="#${k}"${k===tab?' aria-current="page"':''}>${n}</a>`).join('');for(const k in TABS)$('v-'+k).hidden=k!==tab;$("phases").hidden=tab!=="overview";if(ready)render()}
+
+const F=(l,i,h,w)=>`<label${w?' class="w"':''}>${l}${h.replace(/^<(\w+)/,`<$1 id="${i}"`)}</label>`;
+const inp=(v,ty='text')=>`<input type="${ty}" value="${esc(v)}">`;
+const hist=id=>{const a=S.posts.filter(p=>p.task===id||p.ref===id);return a.length?`<details style="margin-top:10px"><summary class="sm">修改紀錄（${a.length}）</summary>${a.slice(0,30).map(p=>`<p class="sm" style="white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--line);padding:6px 0">${esc(when(p.at))}　${esc(COS[p.co]||'')} ${esc(p.who)}\n${esc(p.text)}</p>`).join('')}</details>`:''};
+function open(type,id,vals){
+ const o=type==='task'?S.tasks.find(t=>t.id===id):type==='bud'?S.budget.find(b=>b.id===id):S.groups.find(g=>g.id===id);if(!o)return;dlg={type,id,o};let h;
+ if(type==='task'){const pre=String(o.pre).split('、').map(w=>S.tasks.find(t=>t.wbs===w)).filter(Boolean),nx=S.tasks.filter(t=>String(t.pre).split('、').includes(o.wbs)),lk=a=>a.map(t=>`${esc(t.wbs)} ${esc(t.name)}（${esc(t.status)}，${md(t.start)}–${md(t.end)}）`).join('<br>')||'無';
+  h=`<h2 id="dT">${esc(o.wbs)}　${esc(o.name)}</h2><p class="sm">交付成果：${esc(o.out)}${o.time?'（'+esc(o.time)+'）':''}</p><p class="sm mut">當責 ${esc(grp(o.group).name)}，協作 ${esc(o.help)}</p><p class="sm mut" style="margin-top:8px">前置任務：${lk(pre)}</p><p class="sm mut">後續任務：${lk(nx)}</p>${hist(id)}
+  <div class="f">${F('狀態','d-status','<select>'+opt(same(ST),o.status)+'</select>')}${F('負責公司','d-co','<select>'+opt(COS,o.co,'依組別（'+(COS[grp(o.group).co]||'待指派')+'）')+'</select>')}${F('預計開始','d-start',inp(o.start,'date'))}${F('預計完成','d-end',inp(o.end,'date'))}${F('實際開始','d-astart',inp(o.astart,'date'))}${F('實際完成','d-aend',inp(o.aend,'date'))}${F('這次更新的說明（會出現在回報）','d-say','<textarea maxlength="2000"></textarea>',1)}</div>`}
+ else if(type==='bud')h=`<h2 id="dT">${esc(o.item)}</h2><p class="sm mut">${esc(o.cat)}　原編列 ${money(o.base)}</p>${hist(id)}<div class="f">${F('調整後預算','d-plan',inp(o.plan,'number'))}${F('實際支出（未發生留空）','d-actual',inp(o.actual??'','number'))}${F('付款公司','d-payer','<select>'+opt(COS,o.payer,'未定')+'</select>')}${F('廠商或備註','d-vendor',inp(o.vendor))}${F('編列依據','d-basis','<textarea>'+esc(o.basis)+'</textarea>',1)}</div>`;
+ else h=`<h2 id="dT">${esc(o.name)}</h2><p class="sm mut">${esc(o.duty)}</p>${hist(id)}<div class="f">${F('負責公司','d-co','<select>'+opt(COS,o.co,'待指派')+'</select>')}${F('窗口姓名','d-lead',inp(o.lead))}${F('聯絡方式','d-contact',inp(o.contact),1)}</div>`;
+ $('dF').innerHTML=h+`<div class="end"><button type="button" id="dX">取消</button><button class="go" id="dS"${canW?'':' disabled'}>${canW?'儲存':'僅供檢視'}</button></div>`;
+ for(const k in vals||{})if($(k))$(k).value=vals[k];if(!$('dlg').open)$('dlg').showModal();
+}
+const who=()=>{const n=$('meName').value.trim();if(n)return{co:me,who:n};toast('請先在頁面上方填寫姓名，才能記錄是誰修改');$('meName').focus();return null};
+const fail=e=>{console.error(e);toast(e?.say||'儲存失敗，請確認網路後再試')};
+const mk=(w,kind,task,text,ref)=>({...w,kind,task,text,ref:ref||'',at:new Date().toISOString(),done:false}),nid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const log=(w,kind,task,text)=>commit(d=>{d.posts[nid()]=mk(w,kind,task,text)});
+$('dF').addEventListener('submit',async e=>{e.preventDefault();if(!dlg||!db)return;const w=who();if(!w){$('dlg').close();$('meName').focus();return}
+ const{type,id,o}=dlg,d={},put=(k,v)=>{if((o[k]??'')!==(v??''))d[k]=v},val=k=>$('d-'+k).value.trim();
+ const L={status:'狀態',co:'負責公司',start:'預計開始',end:'預計完成',astart:'實際開始',aend:'實際完成',plan:'預算',actual:'實際支出',payer:'付款公司',vendor:'備註',basis:'編列依據',lead:'窗口',contact:'聯絡方式'},fm=(k,v)=>k==='co'||k==='payer'?COS[v]||'未指定':v===''||v==null?'空白':k==='plan'||k==='actual'?money(v):v;
+ let say='';
+ if(type==='task'){['status','co','start','end','astart','aend'].forEach(k=>put(k,val(k)));say=val('say');
+  if(val('start')&&val('end')&&val('start')>val('end'))return toast('預計完成不能早於預計開始');
+  if(d.status&&d.status!=='未開始'&&!val('astart'))d.astart=today();if(d.status==='已完成'&&!val('aend'))d.aend=today()}
+ else if(type==='bud'){if(val('plan')===''||+val('plan')<0||+val('actual')<0)return toast('金額請填 0 以上的數字');put('plan',+val('plan'));const a=val('actual');put('actual',a===''?null:+a);['payer','vendor','basis'].forEach(k=>put(k,val(k)))}
+ else['co','lead','contact'].forEach(k=>put(k,val(k)));
+ const ks=Object.keys(d);if(!ks.length&&!say){$('dlg').close();return}
+ $('dS').disabled=true;
+ const box={task:'tasks',bud:'budget',grp:'groups'}[type],ch=ks.map(k=>`${L[k]}：${fm(k,o[k])} → ${fm(k,d[k])}`).join('\n');
+ const kind=type==='task'&&d.status==='待協調'?'需要協調':say?'進度回報':LOG,text=(type==='task'?'':(o.item||o.name)+'\n')+[say,ch].filter(Boolean).join('\n');
+ try{await commit(x=>{const r=x[box][id];for(const k of ks)if((r[k]??'')!==(o[k]??''))throw{clash:L[k],say:`「${L[k]}」剛被其他人改成「${fm(k,r[k])}」，已載入最新內容，請確認後再修改`};Object.assign(r,d);x.posts[nid()]=mk(w,kind,type==='task'?id:'',text,id)});
+  $('dlg').close();toast('已儲存，其他窗口會同步看到')}catch(x){fail(x);if(x.clash){$('dlg').close();open(type,id,say?{'d-say':say}:null)}else if($('dS'))$('dS').disabled=false}});
+$('dlg').addEventListener('close',()=>{dlg=null});
+$('post').addEventListener('submit',async e=>{e.preventDefault();const x=$('pX').value.trim();if(!x)return toast('請填寫回報內容');const w=who();if(!w||!db)return;$('pGo').disabled=true;try{await log(w,$('pK').value,$('pT').value,x);$('pX').value='';toast('已發布')}catch(z){fail(z)}$('pGo').disabled=!canW});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.task)open('task',d.task);else if(d.bud)open('bud',d.bud);else if(d.grp)open('grp',d.grp);else if(b.id==='dX')$('dlg').close();
+ else if(d.solve){const p=S.posts.find(x=>x.id===d.solve);const w=who();if(!p||!db||!w)return;b.disabled=true;try{await commit(x=>{const r=x.posts[p.id];r.done=!p.done;r.doneBy=r.done?COS[w.co]+' '+w.who:'';x.posts[nid()]=mk(w,LOG,p.task,(r.done?'標記已解決：':'重新開啟：')+p.text.slice(0,60))})}catch(x){fail(x);b.disabled=false}}
+ else if(b.id==='copy'){const h=today(),wk=S.posts.filter(p=>Date.now()-Date.parse(p.at)<7*864e5),nx=S.tasks.filter(t=>t.status!=='已完成'&&t.end>=h&&dn(t.end)-dn(h)<=7),lt=S.tasks.filter(late),l=t=>`・${t.wbs} ${t.name}（${COS[own(t)]||'待指派'}，${md(t.end)}）`;
+  const s=[`【${S.meta?.name||''}】${md(h)} 進度摘要`,`距活動 ${dn(S.meta?.date||'2027-03-27')-dn(h)} 天，完成 ${done(S.tasks)}/${S.tasks.length} 項`,'',`已逾期 ${lt.length} 項`,...lt.map(l),'',`七天內到期 ${nx.length} 項`,...nx.map(l),'',`本週回報 ${wk.length} 則`,...wk.map(p=>`・${COS[p.co]||''} ${p.who}：${p.text.replace(/\n/g,'；')}`)].join('\n');
+  try{await navigator.clipboard.writeText(s);toast('已複製，可直接貼到群組')}catch{toast('瀏覽器不允許複製，請改用其他瀏覽器')}}});
+for(const i of['q','fCo','fG','fS'])$(i).addEventListener('input',tasks);for(const i of['rCo','rK'])$(i).addEventListener('input',reports);
+$('meName').value=ls.get('name');$('meName').oninput=()=>ls.set('name',$('meName').value);
+$('fCo').innerHTML=opt({...COS,none:'公司待指派'},'','全部公司');$('rCo').innerHTML=opt(COS,'','全部公司');$('rK').innerHTML=opt(same([...KIND,LOG]),'','全部類型');$('pK').innerHTML=opt(same(KIND),'進度回報');$('fG').innerHTML=opt({},'','全部組別');
+addEventListener('hashchange',route);route();
+
+function start(){ready=true;$('load').hidden=true;$('main').hidden=false;$('fG').innerHTML=opt(Object.fromEntries(S.groups.map(g=>[g.id,g.name])),'','全部組別');reports();render()}
+
+// ---- GitHub 同步：資料以 AES-GCM 加密後存在 forum-board-data ----
+const API='https://api.github.com/repos/firewave1111/forum-board-data/contents/',te=new TextEncoder,td=new TextDecoder;
+let me='',acc=null,dk=null,tok='',data=null,sha='',etag='',poll=0,chain=Promise.resolve();
+const un=s=>Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)),b6=b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const pipe=(b,t)=>new Response(new Blob([b]).stream().pipeThrough(t)).arrayBuffer();
+const seal=async(k,b)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b6(iv),ct:b6(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,b))}},unseal=(k,o)=>crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.iv)},k,un(o.ct));
+const kek=async(code,a)=>crypto.subtle.deriveKey({name:'PBKDF2',salt:un(a.salt),iterations:a.iter,hash:'SHA-256'},await crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const ghErr=s=>({status:s,say:s===401?'編輯金鑰已失效，請看板擁有者重新設定':s===403||s===429?'GitHub 暫時限制連線或金鑰權限不足，請稍後再試':'GitHub 回應異常（'+s+'），請稍後再試'});
+const call=(p,o={},t=tok)=>fetch(API+p,{...o,cache:'no-store',headers:{Accept:'application/vnd.github+json',...(t?{Authorization:'Bearer '+t}:{}),...o.headers}});
+const putF=(p,obj,s,msg,t)=>call(p,{method:'PUT',body:JSON.stringify({message:msg,content:b6(te.encode(JSON.stringify(obj))),sha:s||undefined})},t);
+const getF=async p=>{const r=await call(p);if(!r.ok)throw ghErr(r.status);const j=await r.json();return{sha:j.sha,obj:JSON.parse(td.decode(un(j.content)))}};
+function adopt(d,s){if(data&&d.rev<data.rev)return;const fresh=!data||d.rev!==data.rev;data=d;sha=s;if(!fresh)return;
+ const arr=k=>Object.entries(d[k]).map(([id,x])=>({...x,id}));for(const k of['tasks','groups','budget'])S[k]=arr(k).sort((a,b)=>a.ord-b.ord);S.posts=arr('posts').sort((a,b)=>a.at<b.at?1:-1);S.meta=d.meta;if(ready)later();else start()}
+async function pull(){const r=await call('data.json',{headers:etag?{'If-None-Match':etag}:{}});if(r.status===304)return;if(!r.ok)throw ghErr(r.status);const j=await r.json(),d=JSON.parse(td.decode(await pipe(await unseal(dk,JSON.parse(td.decode(un(j.content)))),new DecompressionStream('gzip'))));etag=r.headers.get('ETag')||'';adopt(d,j.sha)}
+const wait=n=>new Promise(r=>setTimeout(r,n)),mark=t=>$('sync').textContent=t;
+function commit(fn){const run=async()=>{for(let i=0;i<7;i++){await pull();const d=structuredClone(data),s=sha;fn(d);d.rev++;
+  const r=await putF('data.json',await seal(dk,await pipe(te.encode(JSON.stringify(d)),new CompressionStream('gzip'))),s,'更新看板（'+COS[me]+'）');
+  if(r.ok){etag='';adopt(d,(await r.json()).content.sha);mark('已同步 '+when(Date.now()));return}
+  if(r.status!==409&&r.status!==422)throw ghErr(r.status);etag='';await wait(400*(i+1)+Math.random()*600)}
+  throw{say:'同時有多人在儲存，請再按一次'}};const p=chain.then(run);chain=p.catch(()=>{});return p}
+async function tick(){clearTimeout(poll);if(!dk)return;if(!document.hidden)try{await(chain=chain.then(pull));mark('已同步 '+when(Date.now()))}catch(e){chain=Promise.resolve();console.error(e);mark(e.status===401?'編輯金鑰已失效':'同步中斷，重試中');if(e.status===401)$('setup').hidden=false;if(!ready)$('load').textContent=e.say||'連線失敗，會持續重試。'}
+ clearTimeout(poll);poll=setTimeout(tick,tok?10000:120000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+const show=on=>{$('gate').hidden=on;document.querySelector('header').hidden=document.querySelector('nav').hidden=!on;$('load').hidden=!on||ready};
+async function enter(code){acc=await getF('access.json');const k=await kek(norm(code),acc.obj);let raw=null;for(const[c,w]of Object.entries(acc.obj.wraps))try{raw=await unseal(k,w);me=c;break}catch{}
+ if(!raw)throw{bad:1,say:'編輯碼不正確，請向看板擁有者確認'};dk=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+ tok=acc.obj.tok?td.decode(await unseal(dk,acc.obj.tok)):'';canW=!!tok;db=true;$('meCo').textContent=COS[me];$('setup').hidden=!!tok;ls.set('code',code);show(true);await tick()}
+$('gF').addEventListener('submit',async e=>{e.preventDefault();const c=$('gC').value;if(!c.trim())return;$('gB').disabled=true;$('gM').textContent='正在確認…';try{await enter(c);$('gC').value='';$('gM').textContent=''}catch(x){console.error(x);$('gM').textContent=x.say||'連線失敗，請稍後再試'}$('gB').disabled=false});
+$('kF').addEventListener('submit',async e=>{e.preventDefault();const t=$('kT').value.trim();if(!t)return;$('kB').disabled=true;$('kM').textContent='正在確認金鑰…';
+ try{const a=await call('access.json',{},t);if(!a.ok)throw ghErr(a.status);const j=await a.json(),obj=JSON.parse(td.decode(un(j.content)));obj.tok=await seal(dk,te.encode(t));const r=await putF('access.json',obj,j.sha,'啟用編輯',t);if(!r.ok)throw r.status===403||r.status===404?{say:'這把金鑰沒有寫入權限，請確認只選了 forum-board-data，且 Contents 為 Read and write'}:ghErr(r.status);
+  tok=t;canW=true;etag='';$('kT').value='';$('kM').textContent='';$('setup').hidden=true;toast('已啟用，四家公司可以開始編輯');later();tick()}catch(x){console.error(x);$('kM').textContent=x.say||'連線失敗，請稍後再試'}$('kB').disabled=false});
+$('out').onclick=()=>{ls.set('code','');location.reload()};
+(async()=>{const c=ls.get('code');if(!c){show(false);$('gate').hidden=false;return}$('load').hidden=false;try{await enter(c)}catch(x){show(false);$('gM').textContent=x.say||'連線失敗，請重新整理後再試';if(x.bad)ls.set('code','')}})();
+}
+</script>
+</body>
+</html>

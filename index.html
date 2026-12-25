@@ -5,7 +5,7 @@
 <title>台馬論壇協作看板</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob:; connect-src https://api.github.com 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -338,7 +338,12 @@ function commit(fn){const run=async()=>{for(let i=0;i<7;i++){await pull();const 
   throw{say:'同時有多人在儲存，請再按一次'}};const p=chain.then(run);chain=p.catch(()=>{});return p}
 async function tick(){clearTimeout(poll);if(!dk)return;if(!document.hidden)try{if(!tok&&ready){const a=(await getF('access.json')).obj;const t=a.tok?td.decode(await unseal(dk,a.tok)):'';if(t&&t!==bad){tok=t;canW=true;etag='';$('setup').hidden=true;later();toast('已開放編輯')}}await(chain=chain.then(pull));mark('已同步 '+when(Date.now()))}catch(e){chain=Promise.resolve();console.error(e);mark(e.status===401?'編輯金鑰已失效':'同步中斷，重試中');if(e.status===401){$('setup').hidden=false;bad=tok;tok='';canW=false;etag=''}if(!ready)$('load').textContent=e.say||'連線失敗，會持續重試。'}
  clearTimeout(poll);poll=setTimeout(tick,tok?10000:180000)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();fresh()}});
+// 自動換新版：線上程式和目前頁面不同時重新載入；正在輸入、開著視窗或有未送出內容時先不換
+const mine=document.currentScript.textContent,idle=()=>!$('dlg').open&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')&&!Object.values(drafts).some(d=>d.t.trim()||d.f.length||d.busy);
+let fT=0;async function fresh(){if(Date.now()-fT<30000)return;fT=Date.now();try{if(Date.now()-(+sessionStorage.getItem('fb-r')||0)<120000)return;const r=await fetch(location.pathname+location.search,{cache:'reload'});if(!r.ok)return;const h=await r.text();if(!h.includes('</html>')||h.includes(mine))return;await chain;if(!idle())return;sessionStorage.setItem('fb-r',Date.now());sessionStorage.setItem('fb-at',JSON.stringify([tab,gid,scrollY]));location.reload()}catch(e){console.warn(e)}}
+setInterval(()=>{if(!document.hidden)fresh()},60000);fresh();
+const back=()=>{try{const a=JSON.parse(sessionStorage.getItem('fb-at')||'null');sessionStorage.removeItem('fb-at');if(a){route(a[0],a[1]);setTimeout(()=>scrollTo(0,a[2]),80)}}catch{}};
 const show=on=>{$('gate').hidden=on;document.querySelector('header').hidden=document.querySelector('nav').hidden=!on;$('load').hidden=!on||ready};
 async function enter(code){acc=await getF('access.json');const k=await kek(norm(code),acc.obj);let raw=null;for(const w of Object.values(acc.obj.wraps))try{raw=await unseal(k,w);break}catch{}
  if(!raw)throw{bad:1,say:'分享碼不正確，請向傳連結給你的人確認'};dk=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
@@ -348,7 +353,7 @@ $('kF').addEventListener('submit',async e=>{e.preventDefault();const t=$('kT').v
  try{const a=await call('access.json',{},t);if(!a.ok)throw ghErr(a.status);const j=await a.json(),obj=JSON.parse(td.decode(un(j.content)));obj.tok=await seal(dk,te.encode(t));const r=await putF('access.json',obj,j.sha,'啟用編輯',t);if(!r.ok)throw r.status===403||r.status===404?{say:'這把金鑰沒有寫入權限，請確認只選了 forum-board-data，且 Contents 為 Read and write'}:ghErr(r.status);
   tok=t;canW=true;etag='';$('kT').value='';$('kM').textContent='';$('setup').hidden=true;toast('已啟用，大家可以開始編輯');later();tick()}catch(x){console.error(x);$('kM').textContent=x.say||'連線失敗，請稍後再試'}$('kB').disabled=false});
 addEventListener("hashchange",()=>{const n=norm(location.hash.slice(1));if(n&&n!==ls.get("code"))location.reload()});
-(async()=>{const c=norm(location.hash.slice(1))||ls.get('code');if(!c){show(false);$('gate').hidden=false;return}$('load').hidden=false;try{await enter(c)}catch(x){show(false);$('gM').textContent=x.say||'連線失敗，請重新整理後再試';if(x.bad)ls.set('code','')}})();
+(async()=>{const c=norm(location.hash.slice(1))||ls.get('code');if(!c){show(false);$('gate').hidden=false;return}$('load').hidden=false;try{await enter(c);back()}catch(x){show(false);$('gM').textContent=x.say||'連線失敗，請重新整理後再試';if(x.bad)ls.set('code','')}})();
 }
 </script>
 </body>

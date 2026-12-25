@@ -38,6 +38,9 @@ button:disabled,select:disabled,input:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;color:var(--c,var(--mut));font-weight:500}
 .chip::before{content:"";width:10px;height:10px;border-radius:3px;background:currentColor}
+.rl{display:inline-flex;align-items:center;gap:6px;margin-right:12px;white-space:nowrap}.rl small{font-size:13px;color:var(--mut);font-weight:400}
+.it>span{display:grid;gap:2px}.it .rl{margin:0}
+.fl{font-size:14px;color:var(--mut)}.fl select{display:block;margin-top:4px;color:var(--ink);min-width:140px}
 .lt{display:inline-block;font-size:14px;font-weight:500;padding:2px 10px;border-radius:99px;white-space:nowrap;background:var(--zone);color:var(--mut)}
 .zone .lt.none{background:var(--bg)}.lt.順利{background:var(--okbg);color:var(--ok)}.lt.注意{background:var(--ambbg);color:var(--amb)}.lt.卡關{background:var(--redbg);color:var(--red)}
 /* 六組泳道 */
@@ -117,7 +120,7 @@ const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth
 const dn=s=>Date.parse(s+'T00:00:00Z')/864e5,left=s=>dn(s)-dn(today()),md=s=>s?+s.slice(5,7)+'/'+ +s.slice(8,10):'未定',money=n=>'$'+Math.round(+n||0).toLocaleString('en-US'),wd=s=>'日一二三四五六'[new Date(s.slice(0,10)+'T00:00:00Z').getUTCDay()];
 const opt=(o,v,first)=>(first!=null?`<option value="">${first}</option>`:'')+Object.entries(o).map(([k,n])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(n)}</option>`).join('');
 const same=a=>Object.fromEntries(a.map(x=>[x,x])),grp=id=>S.groups.find(g=>g.id===id)||{},gn=()=>Object.fromEntries(S.groups.map(g=>[g.id,g.name]));
-const chip=c=>`<span class="chip" style="--c:var(--${COS[c]?c:'no'})">${COS[c]||'待指派公司'}</span>`,cos=g=>[...new Set([g.co,g.co2])].filter(c=>COS[c]),chips=g=>cos(g).map(chip).join(' &nbsp; ')||chip(''),light=g=>LT.includes(g.light)?`<span class="lt ${g.light}">${g.light}</span>`:'<span class="lt none">未回報</span>';
+const chip=c=>`<span class="chip" style="--c:var(--${COS[c]?c:'no'})">${COS[c]||'待指派公司'}</span>`,cos=g=>[...new Set([g.co,g.co2])].filter(c=>COS[c]),chips=g=>[['co','主要'],['co2','次要']].filter(([k])=>COS[g[k]]).map(([k,r])=>`<span class="rl">${chip(g[k])}<small>${r}</small></span>`).join('')||chip(''),light=g=>LT.includes(g.light)?`<span class="lt ${g.light}">${g.light}</span>`:'<span class="lt none">未回報</span>';
 const isDone=t=>t.status==='已完成',late=t=>!isDone(t)&&t.end&&t.end<today(),cls=t=>ST.includes(t.status)?t.status:'未開始',of=g=>S.tasks.filter(t=>t.group===g),done=a=>a.filter(isDone).length;
 const dis=()=>canW?'':' disabled',sum=(a,k)=>a.reduce((n,b)=>n+(+b[k]||0),0),pct=(a,b)=>b?Math.min(100,a/b*100):0;
 const T0=dn('2026-12-21'),TN=119,X=s=>Math.max(0,Math.min(100,(dn(s)-T0)/TN*100)),EV=()=>S.meta?.date||'2027-03-27';
@@ -151,7 +154,7 @@ function task(t){return`<div class="tk"><button type="button" class="t" data-tas
 const kp=(g,k)=>{const v=g.kpi?.[k[0]]||{};return{n:+v.n||0,to:v.to??k[2]}};
 function group(){const g=grp(gid),a=of(gid),b=S.budget.filter(x=>bg(x)===gid),p=sum(b,'plan'),x=sum(b,'actual'),lg=S.posts.filter(q=>q.g===gid).slice(0,6);
  return`<section class="band"><div class="seg">${S.groups.map(q=>`<button type="button" data-g="${esc(q.id)}" aria-pressed="${q.id===gid}">${esc(q.name)}</button>`).join('')}</div>
- <div class="row sp"><div class="row">${[['co','co2','待指派公司','負責公司'],['co2','co','＋ 第二家公司','第二家負責公司']].map(([k,o,f,l])=>`<select data-gco="${k}" aria-label="${l}"${dis()}>${opt(Object.fromEntries(Object.entries(COS).filter(([c])=>c!==g[o]||c===g[k])),g[k],f)}</select>`).join('')}<button type="button" id="lead"${dis()}>窗口：${esc(g.lead)||'設定'}</button></div><button type="button" class="go" id="upd"${dis()}>更新本組進度</button></div>
+ <div class="row sp" style="align-items:flex-end"><div class="row" style="align-items:flex-end">${[['co','co2','待指派','主要負責'],['co2','co','無','次要負責']].map(([k,o,f,l])=>`<label class="fl">${l}<select data-gco="${k}"${dis()}>${opt(Object.fromEntries(Object.entries(COS).filter(([c])=>c!==g[o]||c===g[k])),g[k],f)}</select></label>`).join('')}<button type="button" id="lead"${dis()}>窗口：${esc(g.lead)||'設定'}</button></div><button type="button" class="go" id="upd"${dis()}>更新本組進度</button></div>
  <p style="margin-top:18px;font-size:18px">${light(g)}　${g.now?esc(g.now):'<span class="mut">還沒有回報</span>'}　<span class="mut sm">${g.now?esc(g.nowBy)+' '+esc(when(g.nowAt)):''}</span></p></section>
  <section class="band zone"><div class="kp"><div><p class="sm mut">任務完成</p><p class="n">${done(a)} / ${a.length}</p><div class="pb"><i style="width:${pct(done(a),a.length)}%"></i></div></div>${(KPI[gid]||[]).map(k=>{const v=kp(g,k);return`<div><p class="sm mut">${k[1]}</p><p class="n"><input type="number" min="0" inputmode="numeric" value="${v.n}" data-kpi="${k[0]}" aria-label="${k[1]}"${dis()}> <button type="button" class="t mut" data-goal="${k[0]}" title="修改目標"${dis()}>/ ${esc(v.to)} ${k[3]}</button></p><div class="pb"><i style="width:${pct(v.n,+v.to)}%"></i></div></div>`}).join('')}<div><p class="sm mut">預算剩餘</p><p class="n${x>p?' red':''}">${money(p-x)}</p>${bars(b)}</div></div></section>
  <section class="band"><div class="row sp"><h2 style="margin:0">任務</h2><button type="button" id="add"${dis()}>新增任務</button></div><div style="margin-top:12px">${a.map(task).join('')||'<p class="mut">還沒有任務。</p>'}</div>
@@ -186,13 +189,14 @@ $('iF').addEventListener('submit',e=>{e.preventDefault();const c=document.queryS
 const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7),J=v=>JSON.stringify(v??'');
 async function act(g,fn){if(!canW){toast('尚未開放編輯');return false}const w=await who();if(!w){later();return false}
  try{await commit(d=>{d.meetings??={};const text=fn(d,w);d.posts[nid('p')]={...w,g:g||'',text,at:new Date().toISOString()}});toast('已儲存');return true}catch(e){console.error(e);toast(e?.say||'儲存失敗，請確認網路後再試');later();return false}}
-const L={name:'名稱',status:'狀態',co:'負責公司',co2:'第二家負責公司',start:'開始',end:'期限',plan:'預算',actual:'實際支出',payer:'付款公司',vendor:'備註',group:'組別',lead:'窗口',contact:'聯絡方式'};
+const L={name:'名稱',status:'狀態',co:'主要負責',co2:'次要負責',start:'開始',end:'期限',plan:'預算',actual:'實際支出',payer:'付款公司',vendor:'備註',group:'組別',lead:'窗口',contact:'聯絡方式'};
+const lb=(b,k)=>b==='tasks'&&k==='co'?'負責公司':L[k];
 const fm=(k,v)=>k==='co'||k==='co2'||k==='payer'?COS[v]||'未指定':k==='group'?grp(v).name||'未指定':v===''||v==null?'空白':k==='plan'||k==='actual'?money(v):v;
 // o＝畫面上的舊值，p＝要改的欄位
 const patch=(box,id,o,p,title,say,g)=>{const ks=Object.keys(p).filter(k=>J(p[k])!==J(o[k]));if(!ks.length&&!say)return Promise.resolve(true);
- return act(g,d=>{const r=d[box][id];if(!r)throw{say:'這一項剛被其他人刪除'};for(const k of ks)if(J(r[k])!==J(o[k]))throw{say:`「${L[k]}」剛被改成「${fm(k,r[k])}」，已載入最新內容`};
+ return act(g,d=>{const r=d[box][id];if(!r)throw{say:'這一項剛被其他人刪除'};for(const k of ks)if(J(r[k])!==J(o[k]))throw{say:`「${lb(box,k)}」剛被改成「${fm(k,r[k])}」，已載入最新內容`};
   for(const k of ks)r[k]=p[k];if(box==='tasks'&&ks.includes('status')){if(r.status!=='未開始'&&!r.astart)r.astart=today();r.aend=r.status==='已完成'?r.aend||today():''}
-  return[title,...(say?[say]:[]),...ks.map(k=>`${L[k]}：${fm(k,o[k])} → ${fm(k,p[k])}`)].join('\n')})};
+  return[title,...(say?[say]:[]),...ks.map(k=>`${lb(box,k)}：${fm(k,o[k])} → ${fm(k,p[k])}`)].join('\n')})};
 
 // ---- 對話框 ----
 const F=(l,i,h,w)=>`<label${w?' class="w"':''}>${l}${h.replace(/^<(\w+)/,`<$1 id="${i}"`)}</label>`,inp=(v,ty='text',x='')=>`<input type="${ty}" value="${esc(v)}" ${x}>`,sel=(o,v,f)=>'<select>'+opt(o,v,f)+'</select>',val=k=>$('d-'+k).value.trim();
@@ -232,7 +236,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-tab]');if(
  else if(d.pick){b.disabled=true;const s=S.meetings.find(m=>m.id===d.pick).slots[d.i];M(d.pick,r=>{if(r.pick)throw{say:'會議時間已由其他人選定'};if(r.slots[d.i]!==s)throw{say:'會議時間剛被修改，已載入最新內容'};r.pick=s;return'會議時間選定：'+slot(s)}).then(later)}
  else if(d.mx){if(sure!==d.mx){sure=d.mx;b.textContent='確定取消？';return}sure=0;M(d.mx,(r,w,x)=>{delete x.meetings[d.mx];return'取消會議'})}
  else if(i==='share')copy(location.origin+location.pathname+'#'+ls.get('code'),'已複製分享連結','請直接複製網址列的網址');
- else if(i==='nudge')copy(`【${S.meta?.name||''}】距離活動 ${left(EV())} 天，請以下組別更新進度：\n`+stale().map(g=>`・${g.name}（${cos(g).map(c=>COS[c]).join('、')||'待指派'}${g.lead?' '+g.lead:''}）`).join('\n')+'\n'+location.origin+location.pathname+'#'+ls.get('code'),'已複製，可貼到群組','瀏覽器不允許複製')});
+ else if(i==='nudge')copy(`【${S.meta?.name||''}】距離活動 ${left(EV())} 天，請以下組別更新進度：\n`+stale().map(g=>`・${g.name}（${[COS[g.co]&&COS[g.co]+' 主要',COS[g.co2]&&COS[g.co2]+' 次要'].filter(Boolean).join('、')||'待指派'}${g.lead?' '+g.lead:''}）`).join('\n')+'\n'+location.origin+location.pathname+'#'+ls.get('code'),'已複製，可貼到群組','瀏覽器不允許複製')});
 label();route();setInterval(()=>{if(ready&&!document.hidden){if(tab==='home'||tab==='meet')later();else head()}},60000);
 function start(){ready=true;$('load').hidden=true;$('main').hidden=false;render()}
 

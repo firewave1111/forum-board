@@ -84,6 +84,10 @@ button:disabled,select:disabled,input:disabled{opacity:.6;cursor:default}
 .tk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px) 122px 120px;gap:20px;align-items:center;padding:7px 0}
 .tk .tr{height:34px}.tk .bar{position:absolute;top:9px;height:16px;border-radius:4px;background:light-dark(#b9b1a4,#66756d);min-width:8px}.tk .bar.進行中{background:var(--s2)}.tk .bar.已完成{background:var(--s1)}.tk .bar.late,.tk .bar.待協調{background:var(--s3)}.tk .dl{position:absolute;top:6px;font-size:14px;line-height:22px;padding:0 6px;white-space:nowrap;background:var(--bg);z-index:1}.cd{line-height:1.3}.cd b{display:block;font-size:17px;font-weight:600}.cd span{font-size:14px;white-space:nowrap;color:var(--mut)}.tk.hd{font-size:14px;color:var(--mut);align-items:end;padding:0 0 4px}.tk.hd .ax{font-size:13px}
 select.進行中{border-color:var(--key);color:var(--link)}select.已完成{background:var(--okbg);color:var(--ok)}select.待協調{background:var(--redbg);color:var(--red)}
+.co{margin-bottom:26px}.co h3{display:flex;gap:10px;align-items:center;margin-bottom:6px}.ps{display:grid;grid-template-columns:150px 160px minmax(0,1fr) minmax(0,190px) auto;gap:4px 18px;align-items:center;border-top:1px solid var(--line);padding:9px 0}.ps .rs{display:flex;flex-wrap:wrap;gap:0 14px}
+.rps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.rps>button{display:block;text-align:left;font-weight:400;background:var(--zone);border-color:transparent;padding:12px 14px;min-height:92px;height:100%;vertical-align:top}.rps>button:hover{border-color:var(--key)}.rps b{display:block;font-size:15px;font-weight:600;margin-bottom:3px}.rps p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}.rps small{display:block;margin-top:6px;font-size:13px;color:var(--mut)}
+.lang{display:inline-flex;border:1px solid #ffffff55;border-radius:6px;overflow:hidden}.lang button{border:0;border-radius:0;background:none;color:#fff;padding:8px 12px;font-size:15px}.lang button[aria-pressed=true]{background:#fff;color:#3d4c46}
+html:not([lang=zh-Hant]) .tk{grid-template-columns:minmax(0,1fr) minmax(0,360px) 140px 150px}html:not([lang=zh-Hant]) .sb{grid-template-columns:180px minmax(0,1fr) 44px}html:not([lang=zh-Hant]) .w{grid-template-columns:136px minmax(0,1fr) auto}html:not([lang=zh-Hant]) .sl{grid-template-columns:230px minmax(0,1fr) auto}
 .mt{border-top:1px solid var(--line);padding:18px 0}.sl{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0}
 .pill{padding:6px 12px;border-radius:99px;font-size:15px}.pill[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
 .bd{border-top:1px solid var(--line);padding:14px 0}.bd summary{cursor:pointer;list-style:none}.bd summary::-webkit-details-marker{display:none}
@@ -91,24 +95,24 @@ select.進行中{border-color:var(--key);color:var(--link)}select.已完成{back
 .lg{border-top:1px solid var(--line);padding:11px 0}.lg p{white-space:pre-wrap;overflow-wrap:anywhere}
 dialog{border:0;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);border-radius:10px}
 dialog::backdrop{background:#1a201daa}dialog form{padding:22px}
-.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.f label{font-size:14px;color:var(--mut);display:block}.f .w{grid-column:1/-1}.f input,.f select,.f textarea{width:100%;color:var(--ink);margin-top:4px}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.f label{font-size:14px;color:var(--mut);display:block}.f .w{grid-column:1/-1;border:0;padding:0}.f input,.f select,.f textarea{width:100%;color:var(--ink);margin-top:4px}
 .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.pick.th{grid-template-columns:repeat(3,minmax(0,1fr))}.pick label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:48px;cursor:pointer}.pick label:has(:checked){outline:3px solid var(--key)}.pick input{min-height:0;width:18px;height:18px;margin:0}
 .end{display:flex;gap:10px;justify-content:flex-end}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:6px;z-index:9;width:max-content;max-width:90vw}
 #rem{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;padding-block:8px;font-size:15px;background:var(--okbg);color:var(--ok)}#rem[hidden]{display:none}#rem.a{background:var(--ambbg);color:var(--amb)}#rem.r{background:var(--redbg);color:var(--red)}#rem b{font-weight:600}#rem .rf{display:flex;gap:12px;align-items:center;min-width:0;max-width:100%}#rem .rf .lnk{flex:none}#rem .lnk{color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:15px}
 [hidden]{display:none!important}
-@media(max-width:800px){#rem{font-size:14px;padding-block:5px}#rem>span,#rem .rf>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wh{grid-template-columns:minmax(0,1fr)}.cnt{gap:8px}.cnt div{padding:8px 10px}.cnt b{font-size:24px}.cnt span{font-size:13px}.w{grid-template-columns:minmax(0,1fr)}.aim{padding:16px}.aim .why{font-size:18px}.aim dl{grid-template-columns:minmax(0,1fr)}.pg .pa{grid-row:3}.it{grid-template-columns:50px minmax(0,1fr)}.it>:last-child{grid-column:2;justify-content:start}.ld{grid-template-columns:repeat(2,minmax(0,1fr))}.ld label:last-child{grid-column:1/-1}.duo{width:100%}.duo .fl{flex:1}.duo .fl select{width:100%}.duo button{flex:1}.ppl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pp{padding:12px}.pg{grid-template-columns:minmax(0,1fr) auto}.pg>span{grid-column:1/-1;grid-row:2}#figs{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}
+@media(max-width:800px){#rem{font-size:14px;padding-block:5px}#rem>span,#rem .rf>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wh{grid-template-columns:minmax(0,1fr)}.cnt{gap:8px}.cnt div{padding:8px 10px}.cnt b{font-size:24px}.cnt span{font-size:13px}.w{grid-template-columns:minmax(0,1fr)}.aim{padding:16px}.aim .why{font-size:18px}.aim dl{grid-template-columns:minmax(0,1fr)}.pg .pa{grid-row:3}.it{grid-template-columns:50px minmax(0,1fr)}.it>:last-child{grid-column:2;justify-content:start}.ps{grid-template-columns:minmax(0,1fr) auto}.ps>*{grid-column:1}.ps>button{grid-column:2;grid-row:1/3}.ps>span:empty{display:none}.rps{grid-template-columns:minmax(0,1fr)}.rps>button{min-height:0}.fl,.fl select{width:100%}html:not([lang=zh-Hant]) .tk{grid-template-columns:minmax(0,1fr) 150px}html:not([lang=zh-Hant]) .sb{grid-template-columns:120px minmax(0,1fr) 40px}html:not([lang=zh-Hant]) .w,html:not([lang=zh-Hant]) .sl{grid-template-columns:minmax(0,1fr)}.ld{grid-template-columns:repeat(2,minmax(0,1fr))}.ld label:last-child{grid-column:1/-1}.duo{width:100%}.duo .fl{flex:1}.duo .fl select{width:100%}.duo button{flex:1}.ppl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pp{padding:12px}.pg{grid-template-columns:minmax(0,1fr) auto}.pg>span{grid-column:1/-1;grid-row:2}#figs{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}
 .lane{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.lane .tr{grid-column:1/-1;grid-row:2}.lane .now{grid-column:1/-1;margin:0}.axr{grid-template-columns:minmax(0,1fr)}.axr>:not(.ax){display:none}
 .tk{grid-template-columns:minmax(0,1fr) 120px;gap:2px 12px}.tk .tr,.tk.hd{display:none}.cd{display:flex;gap:8px;align-items:baseline}.tk>.c1{grid-column:1/-1}.logos{--h:min(5.2vw,28px);gap:min(3.1vw,26px);padding-bottom:12px;margin-bottom:18px}#figs>div:first-child{order:-2}#figs .ring{order:-1;width:96px;height:96px;justify-self:end}.ring span{font-size:22px}.th{padding:12px}.sl{grid-template-columns:minmax(0,1fr) auto}.sl .vt{grid-column:1/-1;grid-row:2}
 .bi{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px}.bi .nm{grid-column:1/-1}.bi .n{text-align:left}}
 </style>
 </head>
 <body>
-<section id="gate" class="band" hidden style="background:var(--brand);color:#fff;min-height:100vh"><div class="logos"><img src="logo/qj.png" alt="全居" class="l-qj"><img src="logo/inn.png" alt="逸台北" class="l-inn"><img src="logo/yj.png" alt="遠居" class="l-yj"><img src="logo/pe.png" alt="PropEasy" class="l-pe"><img src="logo/fs.png" alt="Five Senses" class="l-fs"></div><h1>台馬論壇協作看板</h1><p style="margin:14px 0 20px;max-width:34em">請用完整的分享連結開啟。也可以在這裡貼上分享碼。</p><form id="gF" class="row"><input id="gC" type="password" autocomplete="off" aria-label="分享碼" placeholder="分享碼" style="background:#fff;color:#0d1020;flex:0 1 340px"><button id="gB" style="background:#fff;color:#4d5f58">進入</button></form><p id="gM" role="alert"></p></section>
+<section id="gate" class="band" hidden style="background:var(--brand);color:#fff;min-height:100vh"><div class="logos"><img src="logo/qj.png" alt="全居" class="l-qj"><img src="logo/inn.png" alt="逸台北" class="l-inn"><img src="logo/yj.png" alt="遠居" class="l-yj"><img src="logo/pe.png" alt="PropEasy" class="l-pe"><img src="logo/fs.png" alt="Five Senses" class="l-fs"></div><p style="margin-bottom:18px"><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="zh" lang="zh-Hant">中文</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ms" lang="ms" title="Bahasa Melayu">BM</button></span></p><h1>台馬論壇協作看板</h1><p style="margin:14px 0 20px;max-width:34em">請用完整的分享連結開啟。也可以在這裡貼上分享碼。</p><form id="gF" class="row"><input id="gC" type="password" autocomplete="off" aria-label="分享碼" placeholder="分享碼" style="background:#fff;color:#0d1020;flex:0 1 340px"><button id="gB" style="background:#fff;color:#4d5f58">進入</button></form><p id="gM" role="alert"></p></section>
 <header class="band" hidden>
  <div class="logos"><img src="logo/qj.png" alt="全居" class="l-qj"><img src="logo/inn.png" alt="逸台北" class="l-inn"><img src="logo/yj.png" alt="遠居" class="l-yj"><img src="logo/pe.png" alt="PropEasy" class="l-pe"><img src="logo/fs.png" alt="Five Senses" class="l-fs"></div>
  <div class="row sp"><div><h1 id="title">台馬租賃經營高峰論壇</h1><p id="sub" style="margin-top:6px"></p></div>
- <div class="row"><button type="button" id="who">我是誰？</button><button type="button" id="share">複製分享連結</button></div></div>
+ <div class="row"><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="zh" lang="zh-Hant">中文</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ms" lang="ms" title="Bahasa Melayu">BM</button></span><button type="button" id="who">我是誰？</button><button type="button" id="share">複製分享連結</button></div></div>
  <div id="figs"></div>
 </header>
 <nav aria-label="分頁" hidden><div id="tabs"></div><p id="rem" class="band" role="status" hidden></p></nav>
@@ -126,7 +130,7 @@ dialog::backdrop{background:#1a201daa}dialog form{padding:22px}
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COS={fs:'Five Senses',yj:'遠居',pe:'PropEasy',qj:'全居'},ST=['未開始','進行中','待協調','已完成'],LT=['順利','注意','卡關'];
-const TABS={home:'總覽',group:'各組',meet:'會議',budget:'預算',log:'紀錄'};
+const TABS={home:'總覽',group:'各組',meet:'會議',budget:'預算',staff:'人員',log:'紀錄'};
 // 各組落地追蹤：[鍵, 名稱, 目標, 單位]；目標是建議值，可在看板上修改
 const KPI={pm:[['seg','議程環節定稿',5,'段'],['win','各組窗口到位',6,'組'],['mc','主持人確認',1,'位']],
 venue:[['quote','場地報價',3,'家'],['sign','場地簽約',1,'份'],['gear','設備規格確認',4,'項'],['test','設備測試通過',4,'項']],
@@ -139,10 +143,435 @@ const AIM={pm:'讓四家公司朝同一個目標前進：定方向、做決策�
 // 預算細項預設歸屬組別（可在看板上改）
 const BG={pm:[22,33],venue:[1,2,15,16,17,18],mkt:[3,4,5,6,7,8,9,10,11,12,19],speaker:[13,14,23],service:[20,21,24,25,26,27,28],fin:[29,30,31,32]};
 const bdef=id=>Object.keys(BG).find(k=>BG[k].includes(+id.slice(1)))||'fin',bg=b=>b.group||bdef(b.id);
-const S={tasks:[],groups:[],budget:[],posts:[],meetings:[],meta:null};let db=null,canW=true,tab='home',gid='pm',ready=false,lf='';const opened=new Set;
+const S={tasks:[],groups:[],budget:[],posts:[],meetings:[],roster:[],meta:null};let db=null,canW=true,tab='home',gid='pm',ready=false,lf='';const opened=new Set;
 const ls={get(k){try{return localStorage.getItem('fb-'+k)||''}catch{return''}},set(k,v){try{localStorage.setItem('fb-'+k,v)}catch{}}};
+// ---- 語言：程式與資料都以中文為準，顯示時才轉換；同仁輸入的內容（data-u）不翻 ----
+const UI=`台馬論壇協作看板|Taiwan–Malaysia Forum Board|Papan Forum Taiwan–Malaysia
+請用完整的分享連結開啟。也可以在這裡貼上分享碼。|Open the full share link, or paste the share code here.|Buka pautan penuh yang dikongsi, atau tampal kod di sini.
+分享碼|Share code|Kod perkongsian
+進入|Enter|Masuk
+分頁|Tabs|Tab
+我是誰？|Who am I?|Siapa saya?
+複製分享連結|Copy share link|Salin pautan
+正在讀取共用資料…|Loading shared data…|Memuatkan data…
+目前只能檢視，尚未開放編輯|View only for now|Paparan sahaja buat masa ini
+看板擁有者設定|Board owner setup|Tetapan pemilik papan
+你是哪家公司的誰？|Which company are you from?|Anda dari syarikat mana?
+填一次就好，修改會用這個名字記錄。|Fill in once. Your changes are logged under this name.|Isi sekali sahaja. Perubahan anda direkodkan dengan nama ini.
+姓名|Name|Nama
+取消|Cancel|Batal
+確定|OK|OK
+全居|Open House|Open House
+遠居|Far Reach|Far Reach
+逸台北|Inn Apartment|Inn Apartment
+未開始|Not started|Belum mula
+進行中|In progress|Sedang jalan
+待協調|Needs input|Perlu bincang
+已完成|Done|Selesai
+順利|On track|Lancar
+注意|Watch|Perhatian
+卡關|Blocked|Tersekat
+未回報|No report|Tiada laporan
+總覽|Overview|Ringkasan
+各組|Teams|Pasukan
+會議|Meetings|Mesyuarat
+預算|Budget|Bajet
+紀錄|History|Rekod
+專案統籌組|Project Coordination|Penyelarasan Projek
+場地硬體組|Venue & Equipment|Tempat & Peralatan
+講者接待組|Speaker Hospitality|Layanan Penceramah
+行銷公關組|Marketing & PR|Pemasaran & PR
+現場服務組|Guest Services|Khidmat Tetamu
+財務行政組|Finance & Admin|Kewangan & Pentadbiran
+議程環節定稿|Agenda sessions finalised|Slot agenda dimuktamadkan
+各組窗口到位|Team contacts assigned|Wakil pasukan ditetapkan
+主持人確認|MC confirmed|Pengacara disahkan
+場地報價|Venue quotes|Sebut harga tempat
+場地簽約|Venue contract|Kontrak tempat
+設備規格確認|Equipment specs confirmed|Spesifikasi peralatan disahkan
+設備測試通過|Equipment tests passed|Ujian peralatan lulus
+講者確認出席|Speakers confirmed|Penceramah disahkan
+機票開票|Flights ticketed|Tiket penerbangan
+住宿訂妥|Hotel rooms booked|Bilik hotel ditempah
+簡報收齊|Slides received|Slaid diterima
+報名人數|Registrations|Pendaftaran
+宣傳素材上線|Promo posts live|Bahan promosi disiarkan
+媒體露出|Media coverage|Liputan media
+確認出席|Attendance confirmed|Kehadiran disahkan
+餐點訂妥|Meals ordered|Makanan ditempah
+名牌完成|Name tags ready|Tanda nama siap
+禮品到貨|Gifts delivered|Hadiah diterima
+報價單收齊|Quotes received|Sebut harga diterima
+合約簽訂|Contracts signed|Kontrak ditandatangani
+活動保險投保|Event insurance|Insurans acara
+段|slots|slot
+組|teams|pasukan
+位|people|orang
+家|quotes|sebut harga
+份|sets|set
+項|items|item
+張|tickets|tiket
+間|rooms|bilik
+人|people|orang
+則|posts|siaran
+完成|done|selesai
+項完成|tasks done|tugas selesai
+讓四家公司朝同一個目標前進：定方向、做決策、盯進度，確保論壇如期辦成。|Keep all four companies moving toward one goal: set direction, make decisions, track progress, and deliver the forum on time.|Pastikan keempat-empat syarikat bergerak ke satu matlamat: tetapkan hala tuju, buat keputusan, pantau kemajuan dan jayakan forum tepat pada masanya.
+給論壇一個不出錯的舞台：場地合適、動線順暢，音響投影當天穩定運作。|Give the forum a stage where nothing goes wrong: the right venue, smooth flow, and reliable sound and projection on the day.|Sediakan pentas tanpa cela: tempat yang sesuai, laluan lancar, serta bunyi dan projektor yang stabil pada hari acara.
+讓講者安心上台：從邀約、行程到接待都有人照應，把最好的內容帶給來賓。|Let speakers take the stage with ease: look after them from invitation to travel and hosting, so guests get their best.|Biar penceramah naik pentas dengan tenang: dijaga dari jemputan, perjalanan hingga layanan, supaya tetamu mendapat isi terbaik.
+把對的人帶進會場：讓目標客群知道這場論壇、願意報名，會後持續有聲量。|Bring the right people into the room: make the target audience aware, get them to register, and keep the buzz going afterwards.|Bawa orang yang tepat ke dewan: sasaran tahu tentang forum, mahu mendaftar, dan perbualan berterusan selepas acara.
+讓每位來賓感受到用心：報到順、吃得好、找得到路，留下好印象。|Make every guest feel cared for: easy check-in, good food, clear directions, and a great impression.|Buat setiap tetamu rasa dihargai: daftar masuk mudah, makanan sedap, arah jelas dan kesan yang baik.
+讓每一筆錢都清楚：報價、合約、付款有憑有據，支出不超過預算。|Keep every dollar clear: documented quotes, contracts and payments, with spending within budget.|Pastikan setiap perbelanjaan jelas: sebut harga, kontrak dan bayaran berdokumen, serta tidak melebihi bajet.
+待指派公司|Company not assigned|Syarikat belum ditetapkan
+待指派|Not assigned|Belum ditetapkan
+主要|Lead|Utama
+次要|Support|Sokongan
+1月|Jan|Jan
+2月|Feb|Feb
+3月|Mar|Mac
+4月|Apr|Apr
+今天|Today|Hari ini
+活動日|Event day|Hari acara
+剩餘時間|Time left|Baki masa
+狀態|Status|Status
+未定期限|No deadline|Tiada tarikh akhir
+今天到期|Due today|Tamat hari ini
+未定|Not set|Belum tetap
+天後登場|days to go|hari lagi
+天|days|hari
+天前已逾期|days overdue|hari lewat
+天，今天到期|days, due today|hari, tamat hari ini
+現在|Now|Sekarang
+分鐘|minutes|minit
+小時|hours|jam
+會議未排定|No meeting scheduled|Tiada mesyuarat dijadualkan
+安排會議|Schedule a meeting|Jadualkan mesyuarat
+整體進度|Overall|Keseluruhan
+進度曲線|Progress curve|Lengkung kemajuan
+應完成|Planned|Dirancang
+看數字|Show numbers|Lihat angka
+日期|Date|Tarikh
+各組任務狀態|Task status by team|Status tugas mengikut pasukan
+整體進度有跟上|Overall progress is on track|Kemajuan keseluruhan mengikut jadual
+整體進度落後|Overall behind by|Keseluruhan lewat
+會議提醒|Meeting reminder|Peringatan mesyuarat
+去回報|Report now|Lapor sekarang
+下一項|Next up|Seterusnya
+今日盯哨|Today's watchlist|Senarai pantau hari ini
+逾期|Overdue|Lewat
+7 天內到期|Due in 7 days|Tamat dalam 7 hari
+今天沒有需要盯的事|Nothing needs watching today|Tiada perkara perlu dipantau hari ini
+複製盯哨清單|Copy watchlist|Salin senarai pantau
+要看到|Expected|Hasil dijangka
+最新回報|Latest update|Laporan terkini
+還沒有|None yet|Belum ada
+看留言|View comments|Lihat komen
+上傳了檔案|Uploaded a file|Memuat naik fail
+等跨公司協調，請找相關窗口做決定|Waiting on another company. Ask the contacts to decide.|Menunggu penyelarasan antara syarikat. Minta wakil berkenaan membuat keputusan.
+今天下班前要完成|Must be finished by end of day|Mesti siap sebelum tamat waktu kerja hari ini
+該開始了|Should start|Patut bermula
+預算超支|Over budget|Lebih bajet
+待選時間|Pick a time|Pilih masa
+請各公司勾選可以的時間|Each company, please tick the times that work|Setiap syarikat, sila tandakan masa yang sesuai
+今天開會|Meeting today|Mesyuarat hari ini
+連線中|Connecting|Menyambung
+同步中斷，重試中|Sync interrupted, retrying|Penyegerakan terputus, mencuba semula
+編輯金鑰已失效|Edit key expired|Kunci suntingan tamat tempoh
+負責人|People in charge|Orang bertanggungjawab
+六組進度|Progress of six teams|Kemajuan enam pasukan
+總召：設定|Chair: set|Pengerusi: tetapkan
+任務期限|Task deadline|Tarikh akhir tugas
+執行期間|Work period|Tempoh kerja
+之後的期限|Later deadlines|Tarikh akhir seterusnya
+7 天後沒有其他期限。|No deadlines after the next 7 days.|Tiada tarikh akhir selepas 7 hari.
+預算使用|Budget used|Penggunaan bajet
+← 全部|← All|← Semua
+全部|All|Semua
+還沒有回報|No update yet|Belum ada laporan
+更新進度|Update|Kemas kini
+任務完成|Tasks done|Tugas selesai
+下一個期限|Next deadline|Tarikh akhir seterusnya
+無|None|Tiada
+目前沒有任務。|No tasks right now.|Tiada tugas buat masa ini.
+回報進度|Report progress|Lapor kemajuan
+進度報告|Progress report|Laporan kemajuan
+給整組的留言|Message to the whole team|Mesej kepada seluruh pasukan
+回報這個項目的進度|Report progress on this item|Laporkan kemajuan item ini
+附加檔案|Attach files|Lampirkan fail
+上傳中…|Uploading…|Memuat naik…
+送出|Send|Hantar
+移除|Remove|Buang
+刪除|Delete|Padam
+確定刪除？|Confirm delete?|Sahkan padam?
+確定取消？|Confirm cancel?|Sahkan batal?
+還沒有留言。|No comments yet.|Belum ada komen.
+已刪除的任務|Deleted task|Tugas dipadam
+刪除一則留言|Deleted a comment|Memadam satu komen
+請先輸入內容或附加檔案|Please type something or attach a file|Sila taip sesuatu atau lampirkan fail
+這項任務剛被刪除|This task was just deleted|Tugas ini baru dipadam
+已送出|Sent|Dihantar
+送出失敗，內容還在，請再試一次|Sending failed. Your text is still here, please try again.|Gagal dihantar. Teks anda masih ada, sila cuba lagi.
+下載|Download|Muat turun
+關閉|Close|Tutup
+檔案讀取失敗，請再試一次|Could not read the file, please try again|Fail gagal dibaca, sila cuba lagi
+這個檔案已被刪除|This file has been deleted|Fail ini telah dipadam
+一次最多 5 個檔案|Up to 5 files at a time|Maksimum 5 fail setiap kali
+修改目的|Edit purpose|Sunting tujuan
+負責範圍|Scope|Skop tugas
+要交出的成果|Deliverables|Hasil kerja
+成立目的|Purpose|Tujuan
+主要負責|Lead|Utama
+次要負責|Support|Sokongan
+主要負責姓名|Lead name|Nama utama
+次要負責姓名|Support name|Nama sokongan
+填姓名|Add name|Isi nama
+＋ 次要負責|+ Support|+ Sokongan
+更新本組進度|Update team progress|Kemas kini pasukan
+修改目標|Edit target|Sunting sasaran
+預算剩餘|Budget left|Baki bajet
+任務|Tasks|Tugas
+新增任務|New task|Tugas baharu
+還沒有任務。|No tasks yet.|Belum ada tugas.
+本組留言|Team comments|Komen pasukan
+本組檔案|Team files|Fail pasukan
+在任務或本組留言附加的檔案，都會列在這裡。|Files attached to tasks or team comments appear here.|Fail yang dilampirkan pada tugas atau komen pasukan dipaparkan di sini.
+沒有分配到預算。|No budget assigned.|Tiada bajet diperuntukkan.
+最近更新|Recent changes|Perubahan terkini
+還沒有更新。|No changes yet.|Belum ada perubahan.
+未支出|Not spent|Belum dibelanja
+填寫|Fill in|Isi
+總預算（100 人規格）|Total budget (100 guests)|Jumlah bajet (100 tetamu)
+已支出|Spent|Dibelanja
+剩餘|Remaining|Baki
+剩|Left|Baki
+超支|Over|Lebih
+開啟會議|Join meeting|Sertai mesyuarat
+加入 Google 日曆|Add to Google Calendar|Tambah ke Google Calendar
+下載行事曆|Download calendar file|Muat turun fail kalendar
+改時間|Reschedule|Tukar masa
+取消會議|Cancel meeting|Batalkan mesyuarat
+已結束|Ended|Tamat
+還沒有公司可以|No company available yet|Belum ada syarikat yang boleh
+我們可以|We can|Kami boleh
+我們可以 ✓|We can ✓|Kami boleh ✓
+發起會議|New meeting|Mesyuarat baharu
+目前沒有會議。發起時提出幾個時間，四家公司各自勾選後再選定。|No meetings yet. Propose a few times, let the four companies tick what works, then pick one.|Belum ada mesyuarat. Cadangkan beberapa masa, biar empat syarikat menandakan yang sesuai, kemudian pilih satu.
+線上|Online|Dalam talian
+各組報告重點|Key points from each team|Isi utama setiap pasukan
+尚未填寫|Not filled in|Belum diisi
+修改|Edit|Sunting
+這次會議要報告的重點|Key points to report at this meeting|Isi utama untuk dilaporkan dalam mesyuarat ini
+例如：場地剩兩家可選，需要大家決定|e.g. Two venues left to choose from, we need a decision|cth. Tinggal dua tempat untuk dipilih, perlukan keputusan
+這一組的重點剛被其他人修改，已載入最新內容|Someone just edited this team's points. The latest version is loaded.|Isi pasukan ini baru disunting orang lain. Versi terkini telah dimuatkan.
+報告重點已清空|Key points cleared|Isi utama dikosongkan
+誰改了什麼|Who changed what|Siapa ubah apa
+還沒有修改紀錄。|No changes logged yet.|Belum ada rekod perubahan.
+請選公司並填姓名|Choose a company and enter your name|Pilih syarikat dan isi nama anda
+這個瀏覽器不允許儲存，請關閉無痕模式|This browser blocks saving. Please turn off private mode.|Pelayar ini tidak membenarkan simpanan. Sila matikan mod peribadi.
+尚未開放編輯|Editing is not open yet|Suntingan belum dibuka
+已開放編輯|Editing is now open|Suntingan kini dibuka
+已儲存|Saved|Disimpan
+儲存|Save|Simpan
+儲存失敗，請確認網路後再試|Save failed. Check your connection and try again.|Gagal disimpan. Semak sambungan dan cuba lagi.
+同時有多人在儲存，請再按一次|Several people are saving at once. Please press again.|Beberapa orang sedang menyimpan. Sila tekan sekali lagi.
+同時有多人在上傳，請再按一次|Several people are uploading at once. Please press again.|Beberapa orang sedang memuat naik. Sila tekan sekali lagi.
+這一項剛被其他人刪除|Someone just deleted this item|Item ini baru dipadam orang lain
+名稱|Name|Nama
+次要負責 1|Support 1|Sokongan 1
+次要負責 2|Support 2|Sokongan 2
+次要負責 3|Support 3|Sokongan 3
+開始|Start|Mula
+期限|Deadline|Tarikh akhir
+實際支出|Actual spend|Perbelanjaan sebenar
+付款公司|Paid by|Dibayar oleh
+備註|Notes|Catatan
+組別|Team|Pasukan
+窗口|Contact|Wakil
+主要窗口|Lead contact|Wakil utama
+次要窗口|Support contact|Wakil sokongan
+次要窗口 1|Support contact 1|Wakil sokongan 1
+次要窗口 2|Support contact 2|Wakil sokongan 2
+次要窗口 3|Support contact 3|Wakil sokongan 3
+主要窗口聯絡方式|Lead contact details|Butiran wakil utama
+次要窗口聯絡方式|Support contact details|Butiran wakil sokongan
+次要窗口 1 聯絡方式|Support 1 contact details|Butiran sokongan 1
+次要窗口 2 聯絡方式|Support 2 contact details|Butiran sokongan 2
+次要窗口 3 聯絡方式|Support 3 contact details|Butiran sokongan 3
+聯絡方式|Contact details|Butiran hubungan
+負責公司|Company|Syarikat
+公司|Company|Syarikat
+未指定|Not set|Tidak ditetapkan
+空白|(blank)|(kosong)
+整組|Whole team|Seluruh pasukan
+整組窗口|Team contacts|Wakil pasukan
+依組別|Same as team|Ikut pasukan
+任務名稱|Task name|Nama tugas
+說明（選填）|Note (optional)|Catatan (pilihan)
+期限不能早於開始|The deadline cannot be before the start|Tarikh akhir tidak boleh sebelum tarikh mula
+留言與檔案|Comments & files|Komen & fail
+刪除任務|Deleted the task|Memadam tugas
+一句話說明目前進度|Current progress in one sentence|Kemajuan semasa dalam satu ayat
+例如：已收到兩家場地報價，週五前決定|e.g. Two venue quotes received, deciding by Friday|cth. Dua sebut harga tempat diterima, keputusan sebelum Jumaat
+分配組別|Assigned team|Pasukan
+廠商或備註|Vendor or notes|Vendor atau catatan
+總召|Chair|Pengerusi
+姓名與公司|Name and company|Nama dan syarikat
+會議名稱|Meeting title|Tajuk mesyuarat
+長度（分鐘）|Length (minutes)|Tempoh (minit)
+地點或會議連結|Place or meeting link|Tempat atau pautan mesyuarat
+改會議時間|Reschedule meeting|Tukar masa mesyuarat
+只填一個時間就直接定案；填多個會讓四家公司勾選。|One time confirms it right away. Several times let the four companies vote.|Satu masa terus disahkan. Beberapa masa membolehkan empat syarikat mengundi.
+這場會議剛被取消|This meeting was just cancelled|Mesyuarat ini baru dibatalkan
+會議時間剛被修改，已載入最新內容|The meeting time just changed. The latest version is loaded.|Masa mesyuarat baru ditukar. Versi terkini telah dimuatkan.
+會議時間已由其他人選定|Someone already picked the time|Masa telah dipilih oleh orang lain
+已複製分享連結|Share link copied|Pautan disalin
+請直接複製網址列的網址|Please copy the address from the address bar|Sila salin alamat dari bar alamat
+已複製，可貼到群組|Copied. Paste it into your group chat.|Disalin. Tampal dalam kumpulan anda.
+瀏覽器不允許複製|The browser blocked copying|Pelayar menghalang salinan
+請以下組別更新進度|please update your team's progress|sila kemas kini kemajuan pasukan anda
+分享碼不正確，請向傳連結給你的人確認|Wrong share code. Please check with whoever sent you the link.|Kod salah. Sila semak dengan orang yang menghantar pautan.
+連線失敗，請重新整理後再試|Connection failed. Refresh and try again.|Sambungan gagal. Muat semula dan cuba lagi.
+連線失敗，請稍後再試|Connection failed. Please try again later.|Sambungan gagal. Sila cuba sebentar lagi.
+連線失敗，會持續重試。|Connection failed. Still retrying.|Sambungan gagal. Masih mencuba.
+正在確認…|Checking…|Menyemak…
+編輯金鑰已失效，請看板擁有者重新設定|The edit key has expired. Please ask the board owner to renew it.|Kunci suntingan tamat tempoh. Minta pemilik papan memperbaharuinya.
+GitHub 暫時限制連線或金鑰權限不足，請稍後再試|GitHub is limiting access for now. Please try again later.|GitHub mengehadkan akses buat sementara. Sila cuba lagi nanti.
+人員|People|Orang
+專案人員名單|Project people|Senarai orang projek
+主要負責和次要負責的下拉選單，都從這份名單選人。|The lead and support menus choose from this list.|Menu utama dan sokongan memilih daripada senarai ini.
+新增人員|Add person|Tambah orang
+編輯人員|Edit person|Sunting orang
+職稱|Job title|Jawatan
+職稱未填|No job title|Tiada jawatan
+聯絡方式（選填）|Contact details (optional)|Butiran hubungan (pilihan)
+編輯|Edit|Sunting
+尚未指派|Not assigned|Belum ditugaskan
+還沒有人員|No people yet|Belum ada orang
+名單裡已經有這個人|This person is already on the list|Orang ini sudah ada dalam senarai
+請選公司|Choose a company|Pilih syarikat
+＋ 新增人員…|+ Add person…|+ Tambah orang…
+＋ 選次要負責|+ Choose support|+ Pilih sokongan
+負責人剛被其他人修改，已載入最新內容|Someone just changed the people in charge. The latest version is loaded.|Orang bertanggungjawab baru ditukar. Versi terkini telah dimuatkan.
+從名單移除|Removed from the list|Dibuang daripada senarai
+加入名單|Added to the list|Ditambah ke senarai
+更新名單資料|Updated the list entry|Kemas kini senarai
+未填姓名|no name|tiada nama`;
+const PT=`{x}還有負責的組別或任務，請先改派再移除|{1} still has teams or tasks. Reassign them before removing.|{1} masih ada pasukan atau tugas. Tukar tugasan dahulu sebelum buang.
+{x} 截止|Due {1}|Tamat {1}
+{x} 完成|Done {1}|Siap {1}
+{n} 天後開會|Meeting in {1} days|Mesyuarat dalam {1} hari
+逾期 {n} 天|{1} days late|Lewat {1} hari
+剩 {n} 天|{1} days left|{1} hari lagi
+距離活動 {n} 天|{1} days to the event|{1} hari ke acara
+逾期 {n}|{1} overdue|{1} lewat
+7 天內 {n}|{1} due in 7 days|{1} dalam 7 hari
+{x}　{n} 人|{1} · {2} guests|{1} · {2} tetamu
+下一個期限　{x}|Next deadline: {1}|Tarikh akhir seterusnya: {1}
+下次會議　{x}　{x}|Next meeting: {1}, {2}|Mesyuarat seterusnya: {1}, {2}
+整體進度 {x}|Overall progress {1}|Kemajuan keseluruhan {1}
+{n} 項|{1} items|{1} item
+{x}，你有 {n} 項時間到了|{1}, you have {2} tasks due|{1}, anda ada {2} tugas sampai masa
+全體有 {n} 項時間到了|{1} tasks are due|{1} tugas sampai masa
+{x}，你的下一項|{1}, your next task|{1}, tugas anda seterusnya
+落後 {n} 項|{1} tasks behind|Lewat {1} tugas
+進度有跟上：到今天應完成 {n} 項，已完成 {n} 項|On track: {1} tasks planned by today, {2} done|Mengikut jadual: {1} tugas dirancang setakat hari ini, {2} selesai
+：到今天應完成 {n} 項，已完成 {n} 項|: {1} tasks planned by today, {2} done|: {1} tugas dirancang setakat hari ini, {2} selesai
+{x}　應完成 {n}　已完成 {n}|{1}: planned {2}, done {3}|{1}: dirancang {2}, selesai {3}
+{x}　應完成 {n}|{1}: planned {2}|{1}: dirancang {2}
+{x}　{x} {n} 項|{1}: {2}, {3} tasks|{1}: {2}, {3} tugas
+現在有 {n} 件事要盯|{1} things to watch now|{1} perkara perlu dipantau
+還有 {n} 件|{1} more|{1} lagi
+還有 {n} {x}|{1} {2} to go|{1} {2} lagi
+下一個期限是 {x}：{x}|Next deadline is {1}: {2}|Tarikh akhir seterusnya {1}: {2}
+{x} 就該完成，請確認卡在哪裡並重新約定日期|Was due {1}. Find out what is blocking it and agree on a new date.|Sepatutnya siap {1}. Semak halangan dan tetapkan tarikh baharu.
+{x}到期，還沒開始|Due {1}, not started|Tamat {1}, belum mula
+{x}到期，進行中|Due {1}, in progress|Tamat {1}, sedang berjalan
+預定 {x} 開始，{x} 到期|Planned start {1}, due {2}|Rancangan mula {1}, tamat {2}
+超出 {x}|Over by {1}|Lebih {1}
+{x}；還有 {n} 組沒填報告重點|{1}; {2} teams have not filled in key points|{1}; {2} pasukan belum mengisi isi utama
+即時同步中，剛剛更新|Live, updated just now|Langsung, baru dikemas kini
+即時同步中，{n} 秒前更新|Live, updated {1}s ago|Langsung, dikemas kini {1}s lalu
+即時同步中，{n} 分鐘前更新|Live, updated {1} min ago|Langsung, dikemas kini {1} min lalu
+已同步 {x}|Synced {1}|Disegerakkan {1}
+時間到了：{x}|Time's up: {1}|Masa sudah tiba: {1}
+會議快開始了：{x}|Meeting starts soon: {1}|Mesyuarat bermula sebentar lagi: {1}
+總召：{x}|Chair: {1}|Pengerusi: {1}
+{n} 組本週未回報，複製提醒|{1} teams not updated this week, copy reminder|{1} pasukan belum lapor minggu ini, salin peringatan
+留言 {n}・檔案 {n} {x}|Comments {1} · Files {2} {3}|Komen {1} · Fail {2} {3}
+留言 {n} {x}|Comments {1} {2}|Komen {1} {2}
+回報進度 {x}|Report progress {1}|Lapor kemajuan {1}
+編 {x}|Budget {1}|Bajet {1}
+看 {n} 項明細|View {1} items|Lihat {1} item
+{n} 分鐘　{x}|{1} minutes, {2}|{1} minit, {2}
+{n} 分鐘|{1} minutes|{1} minit
+選定（{x}）|Pick ({1})|Pilih ({1})
+過去的會議（{n}）|Past meetings ({1})|Mesyuarat lepas ({1})
+修改紀錄（{n}）|Change history ({1})|Sejarah perubahan ({1})
+完成標準：{x}|Expected result: {1}|Hasil dijangka: {1}
+修改目標：{x}|Edit target: {1}|Sunting sasaran: {1}
+目標（{x}）|Target ({1})|Sasaran ({1})
+時間 {n}（選填）|Time {1} (optional)|Masa {1} (pilihan)
+時間 {n}|Time {1}|Masa {1}
+更新{x}進度|Update {1}|Kemas kini {1}
+{x}負責 {n}|{1} {2}|{1} {2}
+{x}負責人|{1}: people in charge|{1}: orang bertanggungjawab
+{x}的定位|{1}: purpose and scope|{1}: tujuan dan skop
+{x}的任務|Tasks for {1}|Tugas {1}
+{x}追蹤|{1} tracking|Pemantauan {1}
+{x}預算|{1} budget|Bajet {1}
+{x}：各組報告重點|{1}: key points|{1}: isi utama
+{x}的報告重點|{1}: key points|{1}: isi utama
+正在開啟 {x}|Opening {1}|Membuka {1}
+「{x}」超過 {n} MB，請改貼雲端連結|"{1}" is over {2} MB. Please paste a cloud link instead.|"{1}" melebihi {2} MB. Sila tampal pautan awan.
+「{x}」剛被改成「{x}」，已載入最新內容|"{1}" was just changed to "{2}". The latest version is loaded.|"{1}" baru ditukar kepada "{2}". Versi terkini telah dimuatkan.
+新增任務，期限 {x}|New task, due {1}|Tugas baharu, tamat {1}
+會議時間選定：{x}|Meeting time picked: {1}|Masa mesyuarat dipilih: {1}
+會議時間：{x}|Meeting time: {1}|Masa mesyuarat: {1}
+提出時間：{x}|Proposed times: {1}|Masa dicadangkan: {1}
+總召設定為 {x}|Chair set to {1}|Pengerusi ditetapkan: {1}
+{x}目標：{x} → {x}|{1} target: {2} → {3}|Sasaran {1}: {2} → {3}
+{x}：{x} → {x}|{1}: {2} → {3}|{1}: {2} → {3}
+GitHub 回應異常（{x}），請稍後再試|GitHub error ({1}). Please try again later.|Ralat GitHub ({1}). Sila cuba lagi nanti.
+{x} 狀態|{1} status|Status {1}
+{x} 主要|{1}, lead|{1}, utama
+{x} 次要|{1}, support|{1}, sokongan
+{n} / {x} {x}|{1} / {2} {3}|{1} / {2} {3}
+/ {x} {x}|/ {1} {2}|/ {1} {2}
+{n} {x}|{1} {2}|{1} {2}
+全居 {x}|Open House {1}|Open House {1}
+遠居 {x}|Far Reach {1}|Far Reach {1}
+{x}（{x}）|{1} ({2})|{1} ({2})
+剩 {x}|{1} left|Baki {1}
+超支 {x}|Over by {1}|Lebih {1}`;
+let lang=(()=>{const v=ls.get('lang');if(['zh','en','ms'].includes(v))return v;const n=(navigator.language||'').toLowerCase();return ls.get('name')||n.startsWith('zh')?'zh':/^(ms|id)/.test(n)?'ms':'en'})(),raw=0,dictOk=0;
+const HAN=/[\u4e00-\u9fff]/,DT=Object.create(null),memo=new Map,LI=()=>lang==='ms'?1:0;
+const MN=[['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']],WN=[['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],['Ahd','Isn','Sel','Rab','Kha','Jum','Sab']];
+function dfm(m,d){return raw||lang==='zh'?m+'/'+d:d+' '+MN[LI()][m-1]}
+function wfm(i){return raw||lang==='zh'?'日一二三四五六'[i]:WN[LI()][i]}
+for(const l of UI.split('\n')){const a=l.split('|');DT[a[0]]=[a[1],a[2]]}
+const RX=PT.split('\n').map(l=>{const a=l.split('|');return[new RegExp('^'+a[0].replace(/[.*+?^$()[\]\\\/]/g,'\\$&').replace(/\{x\}/g,'(.+?)').replace(/\{n\}/g,'(\\d[\\d,]*)')+'$'),a[1],a[2]]});
+function core(t){if(/^\d{1,2}\/\d{1,2}$/.test(t)){const[m,d]=t.split('/');return dfm(+m,+d)}if(!HAN.test(t))return t;const e=DT[t];if(e)return e[LI()];
+ if(t.includes('\n'))return t.split('\n').map(core).join('\n');
+ const u=t.replace(/(\d{1,2})\/(\d{1,2})（([日一二三四五六])）/g,(x,m,d,w)=>dfm(+m,+d)+'（'+WN[LI()]['日一二三四五六'.indexOf(w)]+'）');if(u!==t)return core(u);
+ for(const r of RX){const m=r[0].exec(t);if(m)return r[LI()+1].replace(/\{(\d)\}/g,(x,i)=>core(m[i]))}
+ if(/^[：；，]/.test(t))return t[0]+core(t.slice(1));
+ for(const p of['　','；','、','，'])if(t.includes(p)){const a=t.split(p),b=a.map(core);if(b.some((x,i)=>x!==a[i]))return b.join(p)}
+ return t}
+function tr(s){if(lang==='zh'||!s||/^\s*\d+\/\d+\s*$/.test(s))return s;if(memo.has(s))return memo.get(s);const m=/^(\s*)([^]*?)(\s*)$/.exec(s);let o=core(m[2]);
+ if(o!==m[2]||!HAN.test(o))o=o.replace(/（/g,' (').replace(/）(?=[\w])/g,') ').replace(/）/g,')').replace(/：/g,': ').replace(/[，、]/g,', ').replace(/；/g,'; ').replace(/　/g,'  ').replace(/ {3,}/g,'  ').replace(/\( /g,'(').replace(/ +$/,'');
+ if(lang==='en')o=o.replace(/\b1 (day|item|task|minute|hour|team|thing|file|people|guest)s?\b/g,(x,w)=>w==='people'?'1 person':'1 '+w);
+ o=m[1].replace(/　/g,'  ')+o+m[3].replace(/　/g,'  ');if(memo.size>5000)memo.clear();memo.set(s,o);return o}
+const AT=['placeholder','aria-label','title','label'];
+function trText(n){const p=n.parentElement;if(!p||p.closest('[data-u],[data-lang],script,style,textarea'))return;if(n._o!==n.data)n._z=n.data;const o=tr(n._z);if(o!==n.data){n.data=o;if(o.length&&n._z.length>5&&p.matches('.t,.t b,.nm')&&HAN.test(n._z))p.title=n._z}n._o=o}
+function trEl(e){for(const a of AT)if(e.hasAttribute(a)){const v=e.getAttribute(a),k=e._a??={};if(!k[a]||k[a][1]!==v)k[a]=[v,v];if(a==='title'&&e._t)continue;const o=tr(k[a][0]);k[a][1]=o;if(o!==v)e.setAttribute(a,o)}}
+function trAll(r){if(r.nodeType===3)return trText(r);if(r.nodeType!==1)return;trEl(r);const w=document.createTreeWalker(r,5);for(let n;n=w.nextNode();)n.nodeType===3?trText(n):trEl(n)}
+new MutationObserver(l=>{if(lang==='zh')return;for(const m of l)if(m.type==='characterData')trText(m.target);else for(const n of m.addedNodes)if(n.isConnected)trAll(n)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+function showLang(){document.documentElement.lang={zh:'zh-Hant',en:'en',ms:'ms'}[lang];document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));memo.clear();if(synAt&&!synBad)$('sync').textContent='已同步 '+when(synAt);trAll(document.body);if(ready)render()}
+function setLang(l){lang=l;ls.set('lang',l);showLang();dict()}
+// 任務與預算名稱的譯文屬內部資料，加密存在資料庫，登入後才載入
+async function dict(){if(lang==='zh'||dictOk||!dk)return;try{Object.assign(DT,JSON.parse(td.decode(await unseal(dk,(await getF('i18n.json')).obj))));dictOk=1;showLang()}catch(e){console.warn(e)}}
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>iso(new Date);
-const dn=s=>Date.parse(s+'T00:00:00Z')/864e5,left=s=>dn(s)-dn(today()),md=s=>s?+s.slice(5,7)+'/'+ +s.slice(8,10):'未定',money=n=>'$'+Math.round(+n||0).toLocaleString('en-US'),wd=s=>'日一二三四五六'[new Date(s.slice(0,10)+'T00:00:00Z').getUTCDay()];
+const dn=s=>Date.parse(s+'T00:00:00Z')/864e5,left=s=>dn(s)-dn(today()),md=s=>s?dfm(+s.slice(5,7),+s.slice(8,10)):'未定',money=n=>'$'+Math.round(+n||0).toLocaleString('en-US'),wd=s=>wfm(new Date(s.slice(0,10)+'T00:00:00Z').getUTCDay());
 const opt=(o,v,first)=>(first!=null?`<option value="">${first}</option>`:'')+Object.entries(o).map(([k,n])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(n)}</option>`).join('');
 const same=a=>Object.fromEntries(a.map(x=>[x,x])),grp=id=>S.groups.find(g=>g.id===id)||{},gn=()=>Object.fromEntries(S.groups.map(g=>[g.id,g.name]));
 const chip=c=>`<span class="chip" style="--c:var(--${COS[c]?c:'no'})">${COS[c]||'待指派公司'}</span>`,SL=['',2,3,4].map((n,i)=>['co'+n,'lead'+n,i?'次要':'主要','contact'+n]),used=g=>SL.filter(([k,n])=>COS[g[k]]||g[n]),cos=g=>[...new Set(SL.map(([k])=>g[k]))].filter(c=>COS[c]),chips=g=>used(g).map(([k,n,r])=>`<span class="rl">${chip(g[k])}${g[n]?`<b>${esc(g[n])}</b>`:''}<small>${r}</small></span>`).join('')||chip(''),light=g=>LT.includes(g.light)?`<span class="lt ${g.light}">${g.light}</span>`:'<span class="lt none">未回報</span>';
@@ -155,7 +584,7 @@ const thead=()=>`<div class="tk hd"><span></span>${axis()}<span>剩餘時間</sp
 const cdown=t=>{const n=left(t.end),e=t.time?`${md(t.end)} ${esc(t.time)}`:md(t.end)+' 截止';return isDone(t)?`<b class="ok">已完成</b><span>${t.aend?md(t.aend)+' 完成':''}</span>`:!t.end?'<b>未定期限</b>':`<b class="${n<0?'red':''}">${n<0?`逾期 ${-n} 天`:n?`剩 ${n} 天`:'今天到期'}</b><span>${e}</span>`};
 const span=t=>{const a=X(t.start),b=X(t.end),r=b>60;return`<i class="bar ${isDone(t)?'已完成':late(t)?'late':cls(t)}" style="left:${a}%;width:${b-a}%"></i><span class="dl" style="${r?`right:${100-a}%`:`left:max(${b}%,calc(${a}% + 8px))`}">${t.start===t.end?md(t.end):`${md(t.start)}–${md(t.end)}`}</span>`};
 const vl=()=>`<i class="v" style="left:${X(today())}%"></i><i class="v e" style="left:${X(EV())}%"></i>`;
-const when=s=>{const d=new Date(s);return isNaN(d)?'':`${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const when=s=>{const d=new Date(s);return isNaN(d)?'':`${dfm(d.getMonth()+1,d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
 let tt;const toast=m=>{const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,4200)};
 const ms=s=>Date.parse(s+':00+08:00'),slot=s=>`${md(s)}（${wd(s)}）${s.slice(11,16)}`,mend=m=>ms(m.pick)+(+m.dur||60)*6e4;
 const nextM=()=>S.meetings.filter(m=>m.pick&&mend(m)>Date.now()).sort((a,b)=>ms(a.pick)-ms(b.pick))[0];
@@ -177,7 +606,7 @@ function remind(k){const w=openT(),hit=t=>t.end<=today(),due=w.filter(hit),L=w.f
  a.push(`<span>${L?`整體進度落後 <b>${L} 項</b>`:'整體進度有跟上'}</span>`);
  if(mt)a.push(`<span><b>會議提醒</b>：${esc(k.title)}，${esc(slot(k.pick))}${k.place?'，'+esc(k.place):''}</span>`);
  const e=$('rem'),h=a.join('');e.hidden=!ready;e.className='band '+(L||md1.length?'r':due.length||near||mt?'a':'');if(e._h!==h)e.innerHTML=e._h=h;
- document.title=(due.length?`(${due.length}) `:'')+'台馬論壇協作看板';
+ document.title=(due.length?`(${due.length}) `:'')+tr('台馬論壇協作看板');
  if(!ready)return;const now=due.map(t=>t.id+(late(t)?'L':'')),soonM=k&&ms(k.pick)-Date.now()<9e5?['m'+k.id]:[];
  if(seen){const n=due.find(t=>!seen.has(t.id+(late(t)?'L':'')));if(soonM.length&&!seen.has(soonM[0]))toast('會議快開始了：'+k.title);else if(n)toast('時間到了：'+n.name)}seen=new Set([...now,...soonM])}
 const ring=()=>{const n=S.tasks.length,p=Math.round(pct(done(S.tasks),n)),c=2*Math.PI*44;return`<div class="ring" role="img" aria-label="整體進度 ${p}%"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff30" stroke-width="8"/>${p?`<circle cx="50" cy="50" r="44" fill="none" stroke="#e0bf9c" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}"/>`:''}</svg><span>${p}%<small>整體進度</small></span></div>`};
@@ -207,7 +636,7 @@ function watch(){const a=[],T=(t,o,c,tag,why)=>{const m=msgs(t.id)[0];a.push({o,
   else if(t.start&&t.start<=today()&&t.status==='未開始')T(t,400+n,'','該開始了',`預定 ${md(t.start)} 開始，${md(t.end)} 到期`)}
  for(const g of S.groups){if(g.light==='卡關'||g.light==='注意')a.push({o:g.light==='卡關'?90:190,c:g.light==='卡關'?'r':'a',tag:g.light,n:g.name,g:'',why:g.now||'',attr:`data-g="${esc(g.id)}"`,who:chips(g),wt:whoT({group:g.id})});
   const b=S.budget.filter(x=>bg(x)===g.id),v=sum(b,'actual')-sum(b,'plan');if(v>0)a.push({o:95,c:'r',tag:'預算超支',n:g.name+'預算',g:'',why:`超出 ${money(v)}`,attr:'data-tab="budget"',who:chips(g),wt:whoT({group:g.id})})}
- for(const m of S.meetings){if(!m.pick)a.push({o:250,c:'',tag:'待選時間',n:m.title,g:'會議',why:'請各公司勾選可以的時間',attr:'data-tab="meet"',who:'',wt:''});else{const n=left(m.pick.slice(0,10));if(n<=3&&mend(m)>Date.now())a.push({o:n<=0?150:260+n,c:n<=0?'a':'',tag:n<=0?'今天開會':`${n} 天後開會`,n:m.title,g:'會議',why:slot(m.pick)+(m.place?'，'+m.place:''),attr:'data-tab="meet"',who:'',wt:''})}}
+ for(const m of S.meetings){if(!m.pick)a.push({o:250,c:'',tag:'待選時間',n:m.title,g:'會議',why:'請各公司勾選可以的時間',attr:'data-tab="meet"',who:'',wt:''});else{const n=left(m.pick.slice(0,10));if(n<=3&&mend(m)>Date.now())a.push({o:n<=0?150:260+n,c:n<=0?'a':'',tag:n<=0?'今天開會':`${n} 天後開會`,n:m.title,g:'會議',why:slot(m.pick)+(m.place&&!/^https:/.test(m.place)?'，'+m.place:'')+(S.groups.some(g=>!m.notes?.[g.id]?.t)?`；還有 ${S.groups.filter(g=>!m.notes?.[g.id]?.t).length} 組沒填報告重點`:''),attr:'data-tab="meet"',who:'',wt:''})}}
  return a.sort((x,y)=>x.o-y.o)}
 const wrow=x=>`<div class="w"><span class="wt ${x.c}">${esc(x.tag)}</span><div><button type="button" class="t" ${x.attr}><b>${esc(x.n)}</b>${x.g?`　<span class="sm mut">${esc(x.g)}</span>`:''}</button>${x.why?`<p>${esc(x.why)}</p>`:''}${x.out?`<p><span>要看到</span> ${esc(x.out)}</p>`:''}${x.id?`<p><span>最新回報</span> ${x.m?`${esc((x.m.text||'上傳了檔案').slice(0,60))} <span>${esc(x.m.who)} ${esc(when(x.m.at))}</span>`:'<span>還沒有</span>'}　<button type="button" class="lnk" data-go="${esc(x.id)}" style="color:var(--link)">${x.m?'看留言':'去回報'}</button></p>`:''}</div><span>${x.who}</span></div>`;
 function guard(){const a=watch(),w=S.tasks.filter(t=>!isDone(t)),c=(l,n,k)=>`<div><b${n&&k?` class="${k}"`:''}>${n}</b><span>${l}</span></div>`,nx=openT()[0],d=today();
@@ -221,9 +650,10 @@ setInterval(()=>{if(!document.hidden)live()},1000);
 // 負責人：由各組窗口彙整；任務有指定負責人時只算他，否則算該組所有窗口
 let pk='';
 function people(){const m=new Map;for(const g of S.groups)for(const [c,k,r] of SL)for(const n of String(g[k]||'').split(/[、,，\/]/).map(x=>x.trim()).filter(Boolean)){const id=(COS[g[c]]?g[c]:'')+'|'+n;if(!m.has(id))m.set(id,{id,name:n,co:g[c],gs:[]});const q=m.get(id).gs;if(!q.some(x=>x.g===g))q.push({g,r})}
+ for(const r of S.roster){const id=r.co+'|'+r.name;if(m.has(id))m.get(id).title=r.title;else if(S.tasks.some(t=>t.owner===id))m.set(id,{id,name:r.name,co:r.co,title:r.title,gs:[]})}
  const a=[...m.values()];for(const p of a)p.ts=S.tasks.filter(t=>m.has(t.owner)?t.owner===p.id:p.gs.some(x=>x.g.id===t.group)).sort((x,y)=>isDone(x)-isDone(y)||(x.end<y.end?-1:x.end>y.end?1:x.ord-y.ord));return a}
 const soon=t=>!isDone(t)&&t.end&&left(t.end)>=0&&left(t.end)<=7;
-const pcard=p=>{const l=p.ts.filter(late).length,n=p.ts.filter(soon).length;return`<button type="button" class="pp" data-p="${esc(p.id)}"><span class="row sp"><b>${esc(p.name)}</b>${chip(p.co)}</span><span class="sm mut">${p.gs.map(x=>esc(x.g.name)+' '+x.r).join('<br>')}</span><span class="pb"><i style="width:${pct(done(p.ts),p.ts.length)}%"></i></span><span class="row sp sm"><span>${done(p.ts)} / ${p.ts.length} 完成</span>${l?`<span class="red">逾期 ${l}</span>`:n?`<span>7 天內 ${n}</span>`:''}</span></button>`};
+const pcard=p=>{const l=p.ts.filter(late).length,n=p.ts.filter(soon).length;return`<button type="button" class="pp" data-p="${esc(p.id)}"><span class="row sp"><b>${esc(p.name)}</b>${chip(p.co)}</span><span class="sm mut">${p.title?`<span data-u>${esc(p.title)}</span><br>`:''}${p.gs.map(x=>esc(x.g.name)+' '+x.r).join('<br>')}</span><span class="pb"><i style="width:${pct(done(p.ts),p.ts.length)}%"></i></span><span class="row sp sm"><span>${done(p.ts)} / ${p.ts.length} 完成</span>${l?`<span class="red">逾期 ${l}</span>`:n?`<span>7 天內 ${n}</span>`:''}</span></button>`};
 function person(p,all){const nx=p.ts.find(t=>!isDone(t)&&t.end),l=p.ts.filter(late).length;
  return`<section class="band"><div class="seg"><button type="button" data-p="">← 全部</button>${all.map(x=>`<button type="button" data-p="${esc(x.id)}" aria-pressed="${x===p}">${esc(x.name)}</button>`).join('')}</div>
  <div class="row"><h2 style="margin:0;font-size:30px">${esc(p.name)}</h2>${chip(p.co)}</div>
@@ -232,18 +662,17 @@ function person(p,all){const nx=p.ts.find(t=>!isDone(t)&&t.end),l=p.ts.filter(la
  <div class="two" style="margin-top:26px">${p.gs.map(({g})=>`<div><h3 style="margin-bottom:10px">${esc(g.name)}追蹤</h3>${(KPI[g.id]||[]).map(k=>{const v=kp(g,k);return`<div class="row sp sm"><span>${k[1]}</span><span class="mut">${v.n} / ${esc(v.to)} ${k[3]}</span></div><div class="pb" style="margin-bottom:12px"><i style="width:${pct(v.n,+v.to)}%"></i></div>`}).join('')}</div>`).join('')}</div></section>
  <section class="band"><h2>${esc(p.name)}的任務</h2>${p.ts.length?thead():''}${p.ts.map(t=>task(t,1)).join('')||'<p class="mut">目前沒有任務。</p>'}</section>`}
 function home(){const all=people(),me=all.find(p=>p.id===pk);if(me)return person(me,all);pk='';const z=stale(),c=S.meta?.chief,hot=openT().filter(t=>left(t.end)>7).slice(0,5);
- return`${guard()}${all.length?`<section class="band" style="padding-bottom:0"><h2>負責人</h2><div class="ppl">${all.map(pcard).join('')}</div></section>`:''}<section class="band"><div class="row sp" style="margin-bottom:12px"><h2 style="margin:0">六組進度</h2><div class="row"><button type="button" id="chief"${dis()}>總召：${c?esc(c):'設定'}</button>${z.length?`<button type="button" id="nudge">${z.length} 組本週未回報，複製提醒</button>`:''}</div></div>
+ return`${guard()}<section class="band" style="padding-bottom:0"><div class="two"><div><h2>之後的期限</h2>${hot.map(item).join('')||'<p class="mut">7 天後沒有其他期限。</p>'}</div>
+ <div><h2>預算使用</h2>${S.groups.map(g=>{const b=S.budget.filter(x=>bg(x)===g.id);return`<div style="margin-bottom:13px"><div class="row sp"><span>${esc(g.name)}</span><span class="sm mut">${money(sum(b,'actual'))} / ${money(sum(b,'plan'))}</span></div>${bars(b)}</div>`}).join('')}</div></div></section>${all.length?`<section class="band" style="padding-bottom:0"><h2>負責人</h2><div class="ppl">${all.map(pcard).join('')}</div></section>`:''}<section class="band"><div class="row sp" style="margin-bottom:12px"><h2 style="margin:0">六組進度</h2><div class="row"><button type="button" id="chief"${dis()}>總召：${c?esc(c):'設定'}</button>${z.length?`<button type="button" id="nudge">${z.length} 組本週未回報，複製提醒</button>`:''}</div></div>
  <div class="axr"><span></span>${axis()}<span></span></div>${S.groups.map(lane).join('')}<div class="leg" style="margin-top:12px"><span><i class="dt"></i>任務期限</span><span><i class="dt d"></i>已完成</span><span><i class="dt l"></i>逾期</span><span><i style="--c:var(--line);height:8px;width:22px;border-radius:9px;vertical-align:1px"></i>執行期間</span></div></section>
  <section class="band zone"><div class="two">${curve()}${status()}</div></section>
- ${S.posts.some(p=>p.kind==='msg')?`<section class="band" style="padding-bottom:0"><h2>最新回報</h2>${S.posts.filter(p=>p.kind==='msg').slice(0,4).map(p=>entry(p,1)).join('')}</section>`:''}
- <section class="band"><div class="two"><div><h2>之後的期限</h2>${hot.map(item).join('')||'<p class="mut">7 天後沒有其他期限。</p>'}</div>
- <div><h2>預算使用</h2>${S.groups.map(g=>{const b=S.budget.filter(x=>bg(x)===g.id);return`<div style="margin-bottom:13px"><div class="row sp"><span>${esc(g.name)}</span><span class="sm mut">${money(sum(b,'actual'))} / ${money(sum(b,'plan'))}</span></div>${bars(b)}</div>`}).join('')}</div></div></section>`}
+ ${S.posts.some(p=>p.kind==='msg')?`<section class="band" style="padding-bottom:0"><h2>最新回報</h2>${S.posts.filter(p=>p.kind==='msg').slice(0,4).map(p=>entry(p,1)).join('')}</section>`:''}`}
 // 留言與檔案：k＝任務 id 或 g:組別
 const th=new Set,drafts={},dr=k=>drafts[k]??={t:'',f:[]},msgs=k=>S.posts.filter(p=>p.kind==='msg'&&p.task===k),MAXF=10;
 const fsz=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB',fbtn=f=>`<button type="button" class="file" data-file="${esc(f.id)}"><span>${esc(f.name)}</span><small>${fsz(f.size)}</small></button>`;
 const link=s=>esc(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`),kname=k=>String(k).startsWith('g:')?grp(k.slice(2)).name||'':S.tasks.find(t=>t.id===k)?.name||'已刪除的任務';
 const files=p=>p.files?.length?`<div class="row" style="margin-top:8px">${p.files.map(fbtn).join('')}</div>`:'';
-const msg=p=>{const m=ident();return`<div class="lg"><div class="row sm">${chip(p.co)}<b>${esc(p.who)}</b><span class="mut">${esc(when(p.at))}</span>${canW&&m&&m.co===p.co&&m.who===p.who?`<button type="button" class="lnk" data-dm="${esc(p.id)}">刪除</button>`:''}</div>${p.text?`<p>${link(p.text)}</p>`:''}${files(p)}</div>`};
+const msg=p=>{const m=ident();return`<div class="lg"><div class="row sm">${chip(p.co)}<b>${esc(p.who)}</b><span class="mut">${esc(when(p.at))}</span>${canW&&m&&m.co===p.co&&m.who===p.who?`<button type="button" class="lnk" data-dm="${esc(p.id)}">刪除</button>`:''}</div>${p.text?`<p data-u>${link(p.text)}</p>`:''}${files(p)}</div>`};
 function thread(k){const d=dr(k),b=d.busy?' disabled':'';return`<div class="th">${canW?`<div class="cmp"><textarea data-dr="${esc(k)}" aria-label="進度報告" maxlength="2000" placeholder="${k.startsWith('g:')?'給整組的留言':'回報這個項目的進度'}"${b}>${esc(d.t)}</textarea>${d.f.length?`<div class="row">${d.f.map((f,i)=>`<span class="file"><span>${esc(f.name)}</span><small>${fsz(f.size)}</small><button type="button" data-rmf="${esc(k)}" data-i="${i}"${b}>移除</button></span>`).join('')}</div>`:''}<div class="row sp"><label class="btn up">附加檔案<input type="file" multiple data-up="${esc(k)}"${b}></label><button type="button" class="go" data-send="${esc(k)}"${b}>${d.busy?'上傳中…':'送出'}</button></div></div>`:''}${msgs(k).map(msg).join('')||(canW?'':'<p class="mut">還沒有留言。</p>')}</div>`}
 async function send(k){const d=dr(k),t=d.t.trim();if(d.busy)return;if(!t&&!d.f.length)return toast('請先輸入內容或附加檔案');const w=await who();if(!w)return;d.busy=1;render();
  try{for(const f of d.f)if(!f.id){const id=nid('f');await putFile(id,await f.file.arrayBuffer());f.id=id}
@@ -260,25 +689,39 @@ const kp=(g,k)=>{const v=g.kpi?.[k[0]]||{};return{n:+v.n||0,to:v.to??k[2]}};
 function group(){const g=grp(gid),a=of(gid),b=S.budget.filter(x=>bg(x)===gid),p=sum(b,'plan'),x=sum(b,'actual'),lg=S.posts.filter(q=>q.g===gid).slice(0,6);
  return`<section class="band"><div class="seg">${S.groups.map(q=>`<button type="button" data-g="${esc(q.id)}" aria-pressed="${q.id===gid}">${esc(q.name)}</button>`).join('')}</div>
  <div class="aim"><div class="row sp"><h2>${esc(g.name)}</h2><button type="button" id="aim" class="sm"${dis()}>修改目的</button></div><p class="why">${esc(aim(g))}</p><dl>${g.duty?`<div><dt>負責範圍</dt><dd>${esc(g.duty)}</dd></div>`:''}${g.out?`<div><dt>要交出的成果</dt><dd>${esc(g.out)}</dd></div>`:''}</dl></div>
- <div class="row sp" style="align-items:flex-end"><div class="row" style="align-items:flex-end">${SL.filter(([k,n],i)=>i<2||COS[g[k]]||g[n]).map(([k,n,r])=>[k,n,k==='co'?'待指派':'無',r+'負責']).map(([k,n,f,l])=>`<div class="duo"><label class="fl">${l}<select data-gco="${k}"${dis()}>${opt(COS,g[k],f)}</select></label><button type="button" data-lead aria-label="${l}姓名"${dis()}>${g[n]?esc(g[n]):'<span class="mut">填姓名</span>'}</button></div>`).join('')}${used(g).filter(x=>x[0]!=='co').length<3?`<button type="button" data-lead${dis()}>＋ 次要負責</button>`:''}</div><button type="button" class="go" id="upd"${dis()}>更新本組進度</button></div>
+ <div class="row sp" style="align-items:flex-end"><div class="row" style="align-items:flex-end">${slots(g)}</div><button type="button" class="go" id="upd"${dis()}>更新本組進度</button></div>
  <p style="margin-top:18px;font-size:18px">${light(g)}　${g.now?esc(g.now):'<span class="mut">還沒有回報</span>'}　<span class="mut sm">${g.now?esc(g.nowBy)+' '+esc(when(g.nowAt)):''}</span></p></section>
  <section class="band zone"><div class="kp"><div><p class="sm mut">任務完成</p><p class="n">${done(a)} / ${a.length}</p><div class="pb"><i style="width:${pct(done(a),a.length)}%"></i></div></div>${(KPI[gid]||[]).map(k=>{const v=kp(g,k);return`<div><p class="sm mut">${k[1]}</p><p class="n"><input type="number" min="0" inputmode="numeric" value="${v.n}" data-kpi="${k[0]}" aria-label="${k[1]}"${dis()}> <button type="button" class="t mut" data-goal="${k[0]}" title="修改目標"${dis()}>/ ${esc(v.to)} ${k[3]}</button></p><div class="pb"><i style="width:${pct(v.n,+v.to)}%"></i></div></div>`}).join('')}<div><p class="sm mut">預算剩餘</p><p class="n${x>p?' red':''}">${money(p-x)}</p>${bars(b)}</div></div></section>
  <section class="band"><div class="row sp"><h2 style="margin:0">任務</h2><button type="button" id="add"${dis()}>新增任務</button></div><div style="margin-top:12px">${a.length?thead():''}${a.map(t=>task(t)).join('')||'<p class="mut">還沒有任務。</p>'}</div>
  <div class="two" style="margin-top:36px" data-tk="g:${esc(gid)}"><div><h2>本組留言</h2>${thread('g:'+gid)}</div><div><h2>本組檔案</h2>${S.posts.filter(p=>p.g===gid&&p.files?.length).map(p=>`<div class="lg"><div class="row sm"><b>${esc(kname(p.task))}</b><span class="mut">${esc(p.who)} ${esc(when(p.at))}</span></div>${files(p)}</div>`).join('')||'<p class="mut">在任務或本組留言附加的檔案，都會列在這裡。</p>'}</div></div>
  <div class="two" style="margin-top:36px"><div><h2>預算</h2>${b.map(bi).join('')||'<p class="mut">沒有分配到預算。</p>'}</div><div><h2>最近更新</h2>${lg.map(p=>entry(p)).join('')||'<p class="mut">還沒有更新。</p>'}</div></div></section>`}
-const entry=(p,l)=>p.kind==='msg'?`<div class="lg"><div class="row sm">${chip(p.co)}<b>${esc(p.who)}</b><span class="mut">${esc(when(p.at))}</span></div><button type="button" class="t" data-go="${esc(p.task)}">${esc(kname(p.task))}</button>${p.text?`<p>${link(p.text)}</p>`:''}${files(p)}</div>`:`<div class="lg"><div class="row sm">${chip(p.co)}<b>${esc(p.who)}</b><span class="mut">${esc(when(p.at))}</span></div><p>${esc(p.text)}</p></div>`;
+const entry=(p,l)=>p.kind==='msg'?`<div class="lg"><div class="row sm">${chip(p.co)}<b>${esc(p.who)}</b><span class="mut">${esc(when(p.at))}</span></div><button type="button" class="t" data-go="${esc(p.task)}">${esc(kname(p.task))}</button>${p.text?`<p data-u>${link(p.text)}</p>`:''}${files(p)}</div>`:`<div class="lg"><div class="row sm">${chip(p.co)}<b>${esc(p.who)}</b><span class="mut">${esc(when(p.at))}</span></div><p>${esc(p.text)}</p></div>`;
 const bi=b=>`<div class="bi"><span class="nm">${esc(b.item)}<br><span class="sm mut">${esc(b.vendor||b.basis)}</span></span><span class="n sm mut">編 ${money(b.plan)}</span><span class="n${+b.actual>+b.plan?' red':''}">${b.actual==null?'<span class="mut sm">未支出</span>':money(b.actual)}</span><button type="button" data-bud="${esc(b.id)}" class="sm"${dis()}>填寫</button></div>`;
 function budget(){const B=S.budget,p=sum(B,'plan'),x=sum(B,'actual');
  return`<section class="band"><div class="kp" style="margin-bottom:26px"><div class="zone"><p class="sm mut">總預算（100 人規格）</p><p class="big">${money(p)}</p></div><div class="zone"><p class="sm mut">已支出</p><p class="big">${money(x)}</p></div><div class="zone"><p class="sm mut">剩餘</p><p class="big${x>p?' red':''}">${money(p-x)}</p></div></div>
  ${S.groups.map(g=>{const b=B.filter(q=>bg(q)===g.id),gp=sum(b,'plan'),gx=sum(b,'actual');return`<details class="bd" data-o="${esc(g.id)}"${opened.has(g.id)?' open':''}><summary><div class="row sp"><span class="row"><h3>${esc(g.name)}</h3>${chips(g)}</span><span><b>${money(gx)}</b> <span class="mut">/ ${money(gp)}　</span><span class="${gx>gp?'red':'mut'}">${gx>gp?'超支':'剩'} ${money(Math.abs(gp-gx))}</span></span></div>${bars(b)}<span class="sm" style="color:var(--link)">看 ${b.length} 項明細</span></summary>${b.map(bi).join('')}</details>`}).join('')}</section>`}
 const gcal=m=>{const z=t=>new Date(t).toISOString().replace(/[-:]|\.\d+/g,'');return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(m.title)+'&dates='+z(ms(m.pick))+'/'+z(mend(m))+(m.place?'&location='+encodeURIComponent(m.place):'')};
+const points=m=>{const old=m.pick&&mend(m)<Date.now(),a=S.groups.filter(g=>!old||m.notes?.[g.id]?.t);return a.length?`<div style="margin-top:16px"><b>各組報告重點</b><div class="rps">${a.map(g=>{const n=m.notes?.[g.id];return`<button type="button" data-rp="${esc(m.id)}" data-i="${esc(g.id)}"${dis()}><b>${esc(g.name)}</b>${n?.t?`<p data-u>${esc(n.t)}</p><small>${esc(n.who)} ${esc(when(n.at))}</small>`:'<span class="mut sm">尚未填寫</span>'}</button>`}).join('')}</div></div>`:''};
 function meeting(m){const u=/^https:\/\//.test(m.place||''),me=ident()?.co;
  return`<div class="mt"><div class="row sp"><div><h3>${esc(m.title)}</h3><p class="sm mut">${esc(m.dur)} 分鐘${m.place&&!u?'　'+esc(m.place):''}</p></div><div class="row">${u?`<a class="btn" target="_blank" rel="noopener" href="${esc(m.place)}">開啟會議</a>`:''}${m.pick?`<a class="btn" target="_blank" rel="noopener" href="${esc(gcal(m))}">加入 Google 日曆</a><button type="button" data-ics="${esc(m.id)}">下載行事曆</button><button type="button" data-re="${esc(m.id)}"${dis()}>改時間</button>`:''}<button type="button" data-mx="${esc(m.id)}"${dis()}>取消會議</button></div></div>
- ${m.pick?`<p style="margin-top:8px"><span class="big">${esc(slot(m.pick))}</span>　<span class="mut">${mend(m)<Date.now()?'已結束':'還有 '+inT(ms(m.pick)).join(' ')}</span></p>`:m.slots.map((s,i)=>{const v=m.votes?.[i]||{};return`<div class="sl"><b>${esc(slot(s))}</b><span class="row vt">${Object.keys(COS).filter(c=>v[c]).map(c=>chip(c)).join('')||'<span class="mut sm">還沒有公司可以</span>'}</span><span class="row"><button type="button" class="pill" data-vote="${esc(m.id)}" data-i="${i}" aria-pressed="${!!v[me]}"${dis()}>${v[me]?'我們可以 ✓':'我們可以'}</button><button type="button" class="pill" data-pick="${esc(m.id)}" data-i="${i}"${dis()}>選定（${Object.keys(v).length}/4）</button></span></div>`}).join('')}</div>`}
+ ${m.pick?`<p style="margin-top:8px"><span class="big">${esc(slot(m.pick))}</span>　<span class="mut">${mend(m)<Date.now()?'已結束':'還有 '+inT(ms(m.pick)).join(' ')}</span></p>`:m.slots.map((s,i)=>{const v=m.votes?.[i]||{};return`<div class="sl"><b>${esc(slot(s))}</b><span class="row vt">${Object.keys(COS).filter(c=>v[c]).map(c=>chip(c)).join('')||'<span class="mut sm">還沒有公司可以</span>'}</span><span class="row"><button type="button" class="pill" data-vote="${esc(m.id)}" data-i="${i}" aria-pressed="${!!v[me]}"${dis()}>${v[me]?'我們可以 ✓':'我們可以'}</button><button type="button" class="pill" data-pick="${esc(m.id)}" data-i="${i}"${dis()}>選定（${Object.keys(v).length}/4）</button></span></div>`}).join('')}${m.pick||m.slots.length?points(m):''}</div>`}
 function meet(){const a=S.meetings,k=x=>x.pick?ms(x.pick):0,live=a.filter(m=>!m.pick||mend(m)>Date.now()).sort((x,y)=>k(x)-k(y)),old=a.filter(m=>m.pick&&mend(m)<=Date.now()).sort((x,y)=>k(y)-k(x));
  return`<section class="band"><div class="row sp" style="margin-bottom:14px"><h2 style="margin:0">會議</h2><button type="button" class="go" id="newM"${dis()}>發起會議</button></div>${live.map(meeting).join('')||'<p class="mut">目前沒有會議。發起時提出幾個時間，四家公司各自勾選後再選定。</p>'}${old.length?`<details style="margin-top:20px"><summary>過去的會議（${old.length}）</summary>${old.map(meeting).join('')}</details>`:''}</section>`}
+// 專案人員名單：名單資料加上各組已填的負責人（尚未存進名單的也列出來）
+const staff=()=>{const m=new Map(S.roster.map(r=>[r.co+'|'+r.name,{...r,key:r.co+'|'+r.name}]));for(const g of S.groups)for(const [c,n,,t] of SL)for(const x of String(g[n]||'').split(/[、,，\/]/).map(v=>v.trim()).filter(Boolean)){const key=(COS[g[c]]?g[c]:'')+'|'+x;if(!m.has(key))m.set(key,{id:'',key,co:g[c]||'',name:x,title:'',contact:g[t]||''})}return[...m.values()]};
+const pname=k=>{const[c,n]=String(k||'').split('|');return[COS[c],n].filter(Boolean).join(' ')||'空白'};
+const pick=(cur,first,ban=[])=>{const a=staff();if(cur&&cur!=='|'&&!a.some(p=>p.key===cur)){const[c,n]=cur.split('|');a.push({key:cur,co:c,name:n||'未填姓名',title:''})}
+ return`<option value="">${first}</option>`+[...Object.keys(COS),''].map(c=>{const l=a.filter(p=>(COS[p.co]?p.co:'')===c);return l.length?`<optgroup label="${COS[c]||'未指定'}">${l.map(p=>`<option value="${esc(p.key)}"${p.key===cur?' selected':''}${p.key!==cur&&ban.includes(p.key)?' disabled':''}>${esc(p.name)}${p.title?` · ${esc(p.title)}`:''}</option>`).join('')}</optgroup>`:''}).join('')};
+function slots(g){const key=([c,n])=>(COS[g[c]]?g[c]:'')+'|'+(g[n]||''),on=SL.map(key),blank=SL.findIndex((x,i)=>i&&on[i]==='|');
+ return SL.map((x,i)=>i&&on[i]==='|'&&i!==blank?'':`<label class="fl">${x[2]}負責<select data-slot="${i}" data-was="${esc(on[i])}"${dis()}>${pick(on[i],!i?'待指派':on[i]==='|'?'＋ 選次要負責':'無',on)}<option value="+">＋ 新增人員…</option></select></label>`).join('')}
+function setSlot(el){const i=+el.dataset.slot,[c,n,,t]=SL[i],g=grp(gid),was=el.dataset.was,v=el.value;if(v==='+'){el.value=was==='|'?'':was;D.person('',i);return 0}
+ const[co,nm]=v?v.split('|'):['',''];return act(g.id,d=>{const r=d.groups[g.id];if((COS[r[c]]?r[c]:'')+'|'+(r[n]||'')!==was)throw{say:'負責人剛被其他人修改，已載入最新內容'};r[c]=co;r[n]=nm;r[t]=staff().find(p=>p.key===v)?.contact||'';return`${g.name}\n${lb('groups',c)}：${pname(was)} → ${pname(v)}`})}
+function roster(){const a=staff(),ro=p=>S.groups.flatMap(g=>SL.filter(([c,n])=>g[c]===p.co&&String(g[n]||'').split(/[、,，\/]/).map(v=>v.trim()).includes(p.name)).map(x=>`<span>${esc(g.name)} ${x[2]}</span>`)).join('');
+ return`<section class="band"><div class="row sp"><h2 style="margin:0">專案人員名單</h2><button type="button" class="go" data-person=""${dis()}>新增人員</button></div><p class="mut" style="margin:6px 0 22px">主要負責和次要負責的下拉選單，都從這份名單選人。</p>
+ ${[...Object.keys(COS),''].map(c=>{const l=a.filter(p=>(COS[p.co]?p.co:'')===c);return!l.length&&!c?'':`<div class="co"><h3>${chip(c)}<span class="mut sm">${l.length} 位</span></h3>${l.map(p=>`<div class="ps"><b>${esc(p.name)}</b><span class="${p.title?'':'mut'}">${p.title?`<span data-u>${esc(p.title)}</span>`:'職稱未填'}</span><span class="sm mut rs">${ro(p)||'尚未指派'}</span><span class="sm mut" data-u>${esc(p.contact||'')}</span><button type="button" class="sm" data-person="${esc(p.key)}"${dis()}>編輯</button></div>`).join('')||'<p class="mut sm" style="padding:8px 0">還沒有人員</p>'}</div>`}).join('')}</section>`}
+async function delPerson(b){const p=staff().find(x=>x.key===b.dataset.dp);if(!p)return;if(people().some(x=>x.id===p.key))return toast(p.name+'還有負責的組別或任務，請先改派再移除');if(sure!==p.key){sure=p.key;b.textContent='確定刪除？';return}sure=0;if(await act('',d=>{delete d.roster[p.id];return`${pname(p.key)}\n從名單移除`}))$('dlg').close()}
 function log(){const a=S.posts.filter(p=>!lf||p.co===lf);return`<section class="band"><div class="row sp" style="margin-bottom:14px"><h2 style="margin:0">誰改了什麼</h2><div class="seg" style="margin:0"><button type="button" data-lf="" aria-pressed="${!lf}">全部</button>${Object.entries(COS).map(([k,n])=>`<button type="button" data-lf="${k}" aria-pressed="${lf===k}">${n}</button>`).join('')}</div></div>${a.slice(0,200).map(p=>entry(p)).join('')||'<p class="mut">還沒有修改紀錄。</p>'}</section>`}
-const V={home,group,budget,meet,log};
+const V={home,group,budget,meet,log,staff:roster};
 function render(){head();const s=document.querySelector('.seg')?.scrollLeft;$('main').innerHTML=V[tab]();const q=document.querySelector('.seg');if(q&&s)q.scrollLeft=s}
 let rq=0;const later=()=>{if(!ready||rq)return;const ae=document.activeElement;if(ae&&$('main').contains(ae)&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName)){ae.addEventListener('blur',()=>setTimeout(later),{once:true});return}rq=setTimeout(()=>{rq=0;if(pd){setTimeout(later,120);return}render()},30)};
 // 按住滑鼠時不重畫，避免按鈕在點擊途中被換掉
@@ -297,7 +740,7 @@ $('iF').addEventListener('submit',e=>{e.preventDefault();const c=document.queryS
 // ---- 修改：每次都寫入紀錄；同一欄被別人先改過就停下來 ----
 const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7),J=v=>JSON.stringify(v??'');
 async function act(g,fn){if(!canW){toast('尚未開放編輯');return false}const w=await who();if(!w){later();return false}
- try{await commit(d=>{d.meetings??={};const text=fn(d,w);d.posts[nid('p')]={...w,g:g||'',text,at:new Date().toISOString()}});toast('已儲存');return true}catch(e){console.error(e);toast(e?.say||'儲存失敗，請確認網路後再試');later();return false}}
+ try{await commit(d=>{d.meetings??={};d.roster??={};raw=1;let text;try{text=fn(d,w)}finally{raw=0}d.posts[nid('p')]={...w,g:g||'',text,at:new Date().toISOString()}});toast('已儲存');return true}catch(e){console.error(e);toast(e?.say||'儲存失敗，請確認網路後再試');later();return false}}
 const L={name:'名稱',status:'狀態',co:'主要負責',co2:'次要負責 1',co3:'次要負責 2',co4:'次要負責 3',start:'開始',end:'期限',plan:'預算',actual:'實際支出',payer:'付款公司',vendor:'備註',group:'組別',lead:'主要窗口',contact:'主要窗口聯絡方式',lead2:'次要窗口 1',contact2:'次要窗口 1 聯絡方式',lead3:'次要窗口 2',contact3:'次要窗口 2 聯絡方式',lead4:'次要窗口 3',contact4:'次要窗口 3 聯絡方式',owner:'負責人',aim:'成立目的',duty:'負責範圍',out:'要交出的成果'};
 const lb=(b,k)=>b==='tasks'&&k==='co'?'負責公司':L[k];
 const fm=(k,v)=>k==='owner'?(v?String(v).split('|')[1]:'整組'):/^co\d?$/.test(k)||k==='payer'?COS[v]||'未指定':k==='group'?grp(v).name||'未指定':v===''||v==null?'空白':k==='plan'||k==='actual'?money(v):v;
@@ -313,16 +756,22 @@ let onS=null;function dlg(title,body,save,extra=''){onS=save;$('dF').innerHTML=`
 $('dF').addEventListener('submit',async e=>{e.preventDefault();if($('dS').disabled)return;$('dS').disabled=true;let r=false;try{r=await onS()}finally{if($('dS'))$('dS').disabled=false}if(r)$('dlg').close()});
 const D={
  task(id){const o=S.tasks.find(t=>t.id===id);if(!o)return;const h=S.posts.filter(p=>p.kind!=='msg'&&p.text.split('\n')[0]===o.name).slice(0,20);
-  dlg(o.name,`${o.out?`<p class="sm mut">完成標準：${esc(o.out)}</p>`:''}<div class="f">${F('狀態','d-status',sel(same(ST),o.status))}${F('負責公司','d-co',sel(COS,o.co,'依組別'))}${F('開始','d-start',inp(o.start,'date'))}${F('期限','d-end',inp(o.end,'date'))}${F('負責人','d-owner',sel({...(o.owner?{[o.owner]:fm('owner',o.owner)}:{}),...Object.fromEntries(people().map(p=>[p.id,p.name+(COS[p.co]?'（'+COS[p.co]+'）':'')]))},o.owner,'整組窗口'),1)}${F('任務名稱','d-name',inp(o.name,'text','maxlength="80" required'),1)}${F('說明（選填）','d-say','<textarea maxlength="1000"></textarea>',1)}</div>${h.length?`<details style="margin-bottom:14px"><summary class="sm">修改紀錄（${h.length}）</summary>${h.map(p=>entry(p)).join('')}</details>`:''}`,
+  dlg(o.name,`${o.out?`<p class="sm mut">完成標準：${esc(o.out)}</p>`:''}<div class="f">${F('狀態','d-status',sel(same(ST),o.status))}${F('負責公司','d-co',sel(COS,o.co,'依組別'))}${F('開始','d-start',inp(o.start,'date'))}${F('期限','d-end',inp(o.end,'date'))}${F('負責人','d-owner',sel({...(o.owner?{[o.owner]:fm('owner',o.owner)}:{}),...Object.fromEntries(staff().map(p=>[p.key,p.name+(COS[p.co]?'（'+COS[p.co]+'）':'')]))},o.owner,'整組窗口'),1)}${F('任務名稱','d-name',inp(o.name,'text','maxlength="80" required'),1)}${F('說明（選填）','d-say','<textarea maxlength="1000"></textarea>',1)}</div>${h.length?`<details style="margin-bottom:14px"><summary class="sm">修改紀錄（${h.length}）</summary>${h.map(p=>entry(p)).join('')}</details>`:''}`,
   ()=>{if(val('end')&&val('start')>val('end')){toast('期限不能早於開始');return false}return patch('tasks',id,o,{status:val('status'),co:val('co'),owner:val('owner'),start:val('start'),end:val('end'),name:val('name')},o.name,val('say'),o.group)},`<button type="button" data-go="${esc(id)}" style="margin-right:auto">留言與檔案</button><button type="button" id="del" data-id="${esc(id)}" class="red"${dis()}>刪除</button>`)},
  add(){const g=gid;dlg('新增任務',`<div class="f">${F('任務名稱','d-name',inp('','text','maxlength="80" required'),1)}${F('開始','d-start',inp(today(),'date'))}${F('期限','d-end',inp('','date','required'))}</div>`,()=>{const n=val('name'),s=val('start'),e=val('end');if(s>e){toast('期限不能早於開始');return false}return act(g,d=>{d.tasks[nid('n')]={wbs:'',ord:Math.max(0,...Object.values(d.tasks).map(t=>t.ord))+1,name:n,group:g,co:'',help:'',pre:'',out:'',start:s,end:e,time:'',astart:'',aend:'',status:'未開始',note:''};return`${n}\n新增任務，期限 ${md(e)}`})})},
  upd(){const g=grp(gid);dlg(`更新${g.name}進度`,`<div class="pick th">${LT.map(l=>`<label><input type="radio" name="lt" value="${l}"${(g.light||'順利')===l?' checked':''}>${l}</label>`).join('')}</div><div class="f">${F('一句話說明目前進度','d-now','<textarea maxlength="200" required placeholder="例如：已收到兩家場地報價，週五前決定"></textarea>',1)}</div>`,()=>{const l=document.querySelector('[name=lt]:checked').value,n=val('now');return act(g.id,(d,w)=>{Object.assign(d.groups[g.id],{light:l,now:n,nowAt:new Date().toISOString(),nowBy:w.who});return`${g.name}　${l}\n${n}`})})},
- lead(){const g=grp(gid);dlg(g.name+'負責人',SL.map(([c,n,r,t],i)=>`<h3 class="lh">${r}負責${i?' '+i:''}</h3><div class="ld">${F('公司','d-'+c,sel(COS,g[c],i?'無':'待指派'))}${F('姓名','d-'+n,inp(g[n],'text','maxlength="30"'))}${F('聯絡方式','d-'+t,inp(g[t],'text','maxlength="80"'))}</div>`).join(''),()=>{const p={};for(const [c,n,,t] of SL)for(const k of[c,n,t])if(val(k)!==(g[k]||''))p[k]=val(k);return patch('groups',g.id,g,p,g.name,'',g.id)})},
+ person(k,slot){const o=staff().find(p=>p.key===k),v=o||{co:ident()?.co||'',title:'',name:'',contact:''};dlg(o?'編輯人員':'新增人員',`<div class="f">${F('公司','d-co',sel(COS,v.co,'請選公司').replace('<select','<select required'))}${F('職稱','d-title',inp(v.title,'text','maxlength="30"'))}${F('姓名','d-name',inp(v.name,'text','maxlength="20" required'))}${F('聯絡方式（選填）','d-contact',inp(v.contact,'text','maxlength="80"'))}</div>`,()=>{const p={co:val('co'),title:val('title'),name:val('name').replace(/[|、,，\/]/g,' ').trim(),contact:val('contact')},key=p.co+'|'+p.name;if(!p.co||!p.name)return false;if(key!==k&&staff().some(x=>x.key===key)){toast('名單裡已經有這個人');return false}
+  const g=slot===undefined?null:grp(gid);return act(g?g.id:'',d=>{d.roster[o?.id||nid('r')]=p;let t='';
+   if(o)for(const r of Object.values(d.groups))for(const [c,n,,x] of SL)if((COS[r[c]]?r[c]:'')===o.co&&r[n]===o.name){r[c]=p.co;r[n]=p.name;r[x]=p.contact}
+   if(o&&key!==k)for(const x of Object.values(d.tasks))if(x.owner===k)x.owner=key;
+   if(g){const [c,n,,x]=SL[slot],r=d.groups[g.id];if(!r[n]){t=`\n${g.name}\n${lb('groups',c)}：${pname((COS[r[c]]?r[c]:'')+'|')} → ${pname(key)}`;r[c]=p.co;r[n]=p.name;r[x]=p.contact}}
+   return`${pname(key)}\n${o?'更新名單資料':'加入名單'}`+t})},o?.id?`<button type="button" class="red" data-dp="${esc(k)}" style="margin-right:auto"${dis()}>刪除</button>`:'')},
  bud(id){const o=S.budget.find(b=>b.id===id);if(!o)return;dlg(o.item,`<p class="sm mut">${esc(o.basis)}</p><div class="f">${F('預算','d-plan',inp(o.plan,'number','min="0" required'))}${F('實際支出','d-actual',inp(o.actual??'','number','min="0" placeholder="未支出"'))}${F('分配組別','d-group',sel(gn(),bg(o)))}${F('付款公司','d-payer',sel(COS,o.payer,'未定'))}${F('廠商或備註','d-vendor',inp(o.vendor),1)}</div>`,()=>{const p={plan:+val('plan'),actual:val('actual')===''?null:+val('actual'),payer:val('payer'),vendor:val('vendor')};if(val('group')!==bg(o))p.group=val('group');return patch('budget',id,o,p,o.item,'',bg(o))})},
  goal(k){const g=grp(gid),q=KPI[gid].find(x=>x[0]===k),v=kp(g,q);dlg('修改目標：'+q[1],`<div class="f">${F('目標（'+q[3]+'）','d-to',inp(v.to,'number','min="1" required'))}</div>`,()=>{const t=+val('to');return act(g.id,d=>{const r=d.groups[g.id];r.kpi??={};r.kpi[k]={...r.kpi[k],to:t};return`${g.name}\n${q[1]}目標：${v.to} → ${t} ${q[3]}`})})},
  aim(){const g=grp(gid);dlg(g.name+'的定位',`<div class="f">${F('成立目的','d-aim',`<textarea maxlength="120" required>${esc(aim(g))}</textarea>`,1)}${F('負責範圍','d-duty',`<textarea maxlength="300">${esc(g.duty)}</textarea>`,1)}${F('要交出的成果','d-out',`<textarea maxlength="300">${esc(g.out)}</textarea>`,1)}</div>`,()=>{const p={duty:val('duty'),out:val('out')};if(val('aim')!==aim(g))p.aim=val('aim');return patch('groups',g.id,g,p,g.name,'',g.id)})},
+ rp(id,g){const m=S.meetings.find(x=>x.id===id),G=grp(g);if(!m)return;const was=m.notes?.[g]?.t||'';dlg(G.name+'的報告重點',`<p class="sm mut" style="margin-bottom:12px">${esc(m.title)}</p><div class="f">${F('這次會議要報告的重點','d-t',`<textarea maxlength="500" style="min-height:150px" placeholder="例如：場地剩兩家可選，需要大家決定">${esc(was)}</textarea>`,1)}</div>`,()=>{const t=val('t');if(t===was)return Promise.resolve(true);return act(g,(d,w)=>{const r=d.meetings[id];if(!r)throw{say:'這場會議剛被取消'};if((r.notes?.[g]?.t||'')!==was)throw{say:'這一組的重點剛被其他人修改，已載入最新內容'};r.notes??={};if(t)r.notes[g]={t,who:w.who,co:w.co,at:new Date().toISOString()};else delete r.notes[g];return`${m.title}：各組報告重點\n${t||'報告重點已清空'}`})})},
  chief(){dlg('總召',`<div class="f">${F('姓名與公司','d-c',inp(S.meta?.chief||'','text','maxlength="30"'),1)}</div>`,()=>{const c=val('c');return act('',d=>{d.meta.chief=c;return`總召設定為 ${c||'空白'}`})})},
- newM(m){const ed=m&&S.meetings.find(x=>x.id===m),dt=i=>F(`時間 ${i+1}${i?'（選填）':''}`,'d-s'+i,inp(ed?.slots[i]||'','datetime-local',i?'':'required'),1);dlg(ed?'改會議時間':'發起會議',`<div class="f">${F('會議名稱','d-title',inp(ed?.title||'','text','maxlength="60" required'),1)}${F('長度（分鐘）','d-dur',inp(ed?.dur||60,'number','min="10" max="600" required'))}${F('地點或會議連結','d-place',inp(ed?.place||''))}${dt(0)}${dt(1)}${dt(2)}</div><p class="sm mut" style="margin-bottom:14px">只填一個時間就直接定案；填多個會讓四家公司勾選。</p>`,()=>{const s=[...new Set([0,1,2].map(i=>val('s'+i)).filter(Boolean))].sort(),o={title:val('title'),dur:+val('dur'),place:val('place'),slots:s,votes:{},pick:s.length===1?s[0]:''};return act('',d=>{d.meetings[ed?ed.id:nid('m')]=o;return`${o.title}\n${o.pick?'會議時間：'+slot(o.pick):'提出時間：'+s.map(slot).join('、')}`})})}};
+ newM(m){const ed=m&&S.meetings.find(x=>x.id===m),dt=i=>F(`時間 ${i+1}${i?'（選填）':''}`,'d-s'+i,inp(ed?.slots[i]||'','datetime-local',i?'':'required'),1);dlg(ed?'改會議時間':'發起會議',`<div class="f">${F('會議名稱','d-title',inp(ed?.title||'','text','maxlength="60" required'),1)}${F('長度（分鐘）','d-dur',inp(ed?.dur||60,'number','min="10" max="600" required'))}${F('地點或會議連結','d-place',inp(ed?.place||''))}${dt(0)}${dt(1)}${dt(2)}</div><p class="sm mut" style="margin-bottom:14px">只填一個時間就直接定案；填多個會讓四家公司勾選。</p>`,()=>{const s=[...new Set([0,1,2].map(i=>val('s'+i)).filter(Boolean))].sort(),o={title:val('title'),dur:+val('dur'),place:val('place'),slots:s,votes:{},pick:s.length===1?s[0]:''};return act('',d=>{const k=ed?ed.id:nid('m'),nt=d.meetings[k]?.notes;d.meetings[k]=nt?{...o,notes:nt}:o;return`${o.title}\n${o.pick?'會議時間：'+slot(o.pick):'提出時間：'+s.map(slot).join('、')}`})})}};
 let sure=0;
 async function del(b){if(sure!==b.dataset.id){sure=b.dataset.id;b.textContent='確定刪除？';return}sure=0;const o=S.tasks.find(t=>t.id===b.dataset.id);if(o&&await act(o.group,d=>{delete d.tasks[o.id];return`${o.name}\n刪除任務`}))$('dlg').close()}
 $('dlg').addEventListener('close',()=>{sure=0});
@@ -336,19 +785,19 @@ document.addEventListener('input',e=>{const k=e.target.dataset?.dr;if(k)dr(k).t=
 document.addEventListener('change',async e=>{const el=e.target,d=el.dataset||{};let p;
  if(d.up){const x=dr(d.up);for(const f of el.files){if(f.size>MAXF*1048576)toast(`「${f.name}」超過 ${MAXF} MB，請改貼雲端連結`);else if(x.f.length>=5)toast('一次最多 5 個檔案');else x.f.push({file:f,name:f.name.slice(0,120),size:f.size,type:f.type})}return render()}
  if(d.st){const o=S.tasks.find(t=>t.id===d.st);p=patch('tasks',o.id,o,{status:el.value},o.name,'',o.group)}
- else if(d.gco!==undefined){const g=grp(gid);p=patch('groups',g.id,g,{[d.gco]:el.value},g.name,'',g.id)}
+ else if(d.slot!==undefined){p=setSlot(el);if(!p)return}
  else if(d.kpi){const g=grp(gid),q=KPI[gid].find(x=>x[0]===d.kpi),v=kp(g,q),n=Math.max(0,Math.round(+el.value||0));p=n===v.n?1:act(g.id,x=>{const r=x.groups[g.id];r.kpi??={};const was=+r.kpi[q[0]]?.n||0;r.kpi[q[0]]={...r.kpi[q[0]],n};return`${g.name}\n${q[1]}：${was} → ${n} ${q[3]}`})}
  if(p){el.disabled=true;await p;el.blur();render()}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-tab]');if(a){e.preventDefault();return route(a.dataset.tab)}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset,i=b.id;
- if(d.g)route('group',d.g);else if(d.p!==undefined){pk=d.p;render();scrollTo(0,pk?document.querySelector('header').offsetHeight:0)}else if(d.lead!==undefined)D.lead();else if(d.go)go(d.go);else if(d.th){th.has(d.th)?th.delete(d.th):th.add(d.th);render()}else if(d.send)send(d.send);else if(d.rmf){dr(d.rmf).f.splice(+d.i,1);render()}else if(d.file)openFile(d.file);else if(d.dm)delMsg(b);else if(d.upd){gid=d.upd;D.upd()}else if(d.task)D.task(d.task);else if(d.bud)D.bud(d.bud);else if(d.goal)D.goal(d.goal);else if(d.lf!==undefined){lf=d.lf;render()}
+ if(d.g)route('group',d.g);else if(d.p!==undefined){pk=d.p;render();scrollTo(0,pk?document.querySelector('header').offsetHeight:0)}else if(d.person!==undefined)D.person(d.person);else if(d.dp)delPerson(b);else if(d.rp)D.rp(d.rp,d.i);else if(d.lang)setLang(d.lang);else if(d.go)go(d.go);else if(d.th){th.has(d.th)?th.delete(d.th):th.add(d.th);render()}else if(d.send)send(d.send);else if(d.rmf){dr(d.rmf).f.splice(+d.i,1);render()}else if(d.file)openFile(d.file);else if(d.dm)delMsg(b);else if(d.upd){gid=d.upd;D.upd()}else if(d.task)D.task(d.task);else if(d.bud)D.bud(d.bud);else if(d.goal)D.goal(d.goal);else if(d.lf!==undefined){lf=d.lf;render()}
  else if(i==='newM')D.newM();else if(['add','upd','lead','chief','aim'].includes(i))D[i]();else if(d.re)D.newM(d.re);else if(i==='dX')$('dlg').close();else if(i==='del')del(b);
  else if(d.ics)ics(S.meetings.find(m=>m.id===d.ics));
  else if(d.vote){b.disabled=true;const s=S.meetings.find(m=>m.id===d.vote).slots[d.i];M(d.vote,(r,w)=>{if(r.slots[d.i]!==s)throw{say:'會議時間剛被修改，已載入最新內容'};r.votes??={};const v=r.votes[d.i]??={};if(v[w.co]){delete v[w.co];return`${COS[w.co]} 取消 ${slot(s)}`}v[w.co]=w.who;return`${COS[w.co]} 可以 ${slot(s)}`}).then(later)}
  else if(d.pick){b.disabled=true;const s=S.meetings.find(m=>m.id===d.pick).slots[d.i];M(d.pick,r=>{if(r.pick)throw{say:'會議時間已由其他人選定'};if(r.slots[d.i]!==s)throw{say:'會議時間剛被修改，已載入最新內容'};r.pick=s;return'會議時間選定：'+slot(s)}).then(later)}
  else if(d.mx){if(sure!==d.mx){sure=d.mx;b.textContent='確定取消？';return}sure=0;M(d.mx,(r,w,x)=>{delete x.meetings[d.mx];return'取消會議'})}
  else if(i==='share')copy(location.origin+location.pathname+'#'+ls.get('code'),'已複製分享連結','請直接複製網址列的網址');
- else if(i==='cpw')copy(`【${S.meta?.name||''}】${md(today())}（${wd(today())}）今日盯哨，距離活動 ${left(EV())} 天\n`+watch().map(x=>`・[${x.tag}] ${x.n}${x.g?`（${x.g}）`:''}${x.wt?'：'+x.wt:''}`).join('\n')+'\n'+location.origin+location.pathname+'#'+ls.get('code'),'已複製，可貼到群組','瀏覽器不允許複製');else if(i==='nudge')copy(`【${S.meta?.name||''}】距離活動 ${left(EV())} 天，請以下組別更新進度：\n`+stale().map(g=>`・${g.name}（${used(g).map(([c,n,r])=>[COS[g[c]],g[n],r].filter(Boolean).join(' ')).join('、')||'待指派'}）`).join('\n')+'\n'+location.origin+location.pathname+'#'+ls.get('code'),'已複製，可貼到群組','瀏覽器不允許複製')});
+ else if(i==='cpw')copy(`【${tr(S.meta?.name||'')}】${tr(`${md(today())}（${wd(today())}）`)} ${tr('今日盯哨')}, ${tr(`距離活動 ${left(EV())} 天`)}\n`+watch().map(x=>`・[${tr(x.tag)}] ${tr(x.n)}${x.g?` (${tr(x.g)})`:''}${x.wt?': '+tr(x.wt):''}`).join('\n')+'\n'+location.origin+location.pathname+'#'+ls.get('code'),'已複製，可貼到群組','瀏覽器不允許複製');else if(i==='nudge')copy(`【${tr(S.meta?.name||'')}】${tr(`距離活動 ${left(EV())} 天`)}, ${tr('請以下組別更新進度')}:\n`+stale().map(g=>`・${tr(g.name)} (${used(g).map(([c,n,r])=>[tr(COS[g[c]]||''),g[n],tr(r)].filter(Boolean).join(' ')).join(', ')||tr('待指派')})`).join('\n')+'\n'+location.origin+location.pathname+'#'+ls.get('code'),'已複製，可貼到群組','瀏覽器不允許複製')});
 label();route();setInterval(()=>{if(ready&&!document.hidden){if(tab==='home'||tab==='meet')later();else head()}},60000);
 function start(){ready=true;$('load').hidden=true;$('main').hidden=false;render()}
 
@@ -365,7 +814,7 @@ const call=(p,o={},t=tok)=>fetch(API+p,{...o,cache:'no-store',headers:{Accept:'a
 const putF=(p,obj,s,msg,t)=>call(p,{method:'PUT',body:JSON.stringify({message:msg,content:b6(te.encode(JSON.stringify(obj))),sha:s||undefined})},t);
 const getF=async p=>{const r=await call(p);if(!r.ok)throw ghErr(r.status);const j=await r.json();return{sha:j.sha,obj:JSON.parse(td.decode(un(j.content)))}};
 function adopt(d,s){if(data&&d.rev<data.rev)return;const fresh=!data||d.rev!==data.rev;data=d;sha=s;if(!fresh)return;
- const arr=k=>Object.entries(d[k]).map(([id,x])=>({...x,id}));for(const k of['tasks','groups','budget'])S[k]=arr(k).sort((a,b)=>a.ord-b.ord);S.posts=arr('posts').sort((a,b)=>a.at<b.at?1:-1);S.meta=d.meta;S.meetings=Object.entries(d.meetings||{}).map(([id,x])=>({...x,id}));if(ready)later();else start()}
+ const arr=k=>Object.entries(d[k]).map(([id,x])=>({...x,id}));for(const k of['tasks','groups','budget'])S[k]=arr(k).sort((a,b)=>a.ord-b.ord);S.posts=arr('posts').sort((a,b)=>a.at<b.at?1:-1);S.meta=d.meta;S.meetings=Object.entries(d.meetings||{}).map(([id,x])=>({...x,id}));S.roster=Object.entries(d.roster||{}).map(([id,x])=>({...x,id}));if(ready)later();else start()}
 async function pull(){const r=await call('data.json',{headers:etag?{'If-None-Match':etag}:{}});if(r.status===304)return;if(!r.ok)throw ghErr(r.status);const j=await r.json(),d=JSON.parse(td.decode(await pipe(await unseal(dk,JSON.parse(td.decode(un(j.content)))),new DecompressionStream('gzip'))));etag=r.headers.get('ETag')||'';adopt(d,j.sha)}
 const wait=n=>new Promise(r=>setTimeout(r,n)),mark=t=>{$('sync').textContent=t;if(/^已同步/.test(t)){synAt=Date.now();synBad=''}else if(/中斷|失效/.test(t))synBad=t;live()};
 const queue=f=>{const p=chain.then(f);chain=p.catch(()=>{});return p},fp=id=>'files/'+id+'.bin';
@@ -384,18 +833,18 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();fr
 // 自動換新版：線上程式和目前頁面不同時重新載入；正在輸入、開著視窗或有未送出內容時先不換
 const mine=document.currentScript.textContent,idle=()=>!$('dlg').open&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')&&!Object.values(drafts).some(d=>d.t.trim()||d.f.length||d.busy);
 let fT=0;async function fresh(){if(Date.now()-fT<30000)return;fT=Date.now();try{if(Date.now()-(+sessionStorage.getItem('fb-r')||0)<120000)return;const r=await fetch(location.pathname+location.search,{cache:'reload'});if(!r.ok)return;const h=await r.text();if(!h.includes('</html>')||h.includes(mine))return;await chain;if(!idle())return;sessionStorage.setItem('fb-r',Date.now());sessionStorage.setItem('fb-at',JSON.stringify([tab,gid,scrollY]));location.reload()}catch(e){console.warn(e)}}
-setInterval(()=>{if(!document.hidden)fresh()},60000);fresh();
+setInterval(()=>{if(!document.hidden)fresh()},60000);fresh();showLang();
 const back=()=>{try{const a=JSON.parse(sessionStorage.getItem('fb-at')||'null');sessionStorage.removeItem('fb-at');if(a){route(a[0],a[1]);setTimeout(()=>scrollTo(0,a[2]),80)}}catch{}};
 const show=on=>{$('gate').hidden=on;document.querySelector('header').hidden=document.querySelector('nav').hidden=!on;$('load').hidden=!on||ready};
 async function enter(code){acc=await getF('access.json');const k=await kek(norm(code),acc.obj);let raw=null;for(const w of Object.values(acc.obj.wraps))try{raw=await unseal(k,w);break}catch{}
  if(!raw)throw{bad:1,say:'分享碼不正確，請向傳連結給你的人確認'};dk=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
  tok=acc.obj.tok?td.decode(await unseal(dk,acc.obj.tok)):'';canW=!!tok;db=true;$('setup').hidden=!!tok;ls.set('code',norm(code));history.replaceState(null,'','#'+norm(code));show(true);await tick()}
-$('gF').addEventListener('submit',async e=>{e.preventDefault();const c=$('gC').value;if(!c.trim())return;$('gB').disabled=true;$('gM').textContent='正在確認…';try{await enter(c);$('gC').value='';$('gM').textContent=''}catch(x){console.error(x);$('gM').textContent=x.say||'連線失敗，請稍後再試'}$('gB').disabled=false});
+$('gF').addEventListener('submit',async e=>{e.preventDefault();const c=$('gC').value;if(!c.trim())return;$('gB').disabled=true;$('gM').textContent='正在確認…';try{await enter(c);dict();$('gC').value='';$('gM').textContent=''}catch(x){console.error(x);$('gM').textContent=x.say||'連線失敗，請稍後再試'}$('gB').disabled=false});
 $('kF').addEventListener('submit',async e=>{e.preventDefault();const t=$('kT').value.trim();if(!t)return;$('kB').disabled=true;$('kM').textContent='正在確認金鑰…';
  try{const a=await call('access.json',{},t);if(!a.ok)throw ghErr(a.status);const j=await a.json(),obj=JSON.parse(td.decode(un(j.content)));obj.tok=await seal(dk,te.encode(t));const r=await putF('access.json',obj,j.sha,'啟用編輯',t);if(!r.ok)throw r.status===403||r.status===404?{say:'這把金鑰沒有寫入權限，請確認只選了 forum-board-data，且 Contents 為 Read and write'}:ghErr(r.status);
   tok=t;canW=true;etag='';$('kT').value='';$('kM').textContent='';$('setup').hidden=true;toast('已啟用，大家可以開始編輯');later();tick()}catch(x){console.error(x);$('kM').textContent=x.say||'連線失敗，請稍後再試'}$('kB').disabled=false});
 addEventListener("hashchange",()=>{const n=norm(location.hash.slice(1));if(n&&n!==ls.get("code"))location.reload()});
-(async()=>{const c=norm(location.hash.slice(1))||ls.get('code');if(!c){show(false);$('gate').hidden=false;return}$('load').hidden=false;try{await enter(c);back()}catch(x){show(false);$('gM').textContent=x.say||'連線失敗，請重新整理後再試';if(x.bad)ls.set('code','')}})();
+(async()=>{const c=norm(location.hash.slice(1))||ls.get('code');if(!c){show(false);$('gate').hidden=false;return}$('load').hidden=false;try{await enter(c);back();dict()}catch(x){show(false);$('gM').textContent=x.say||'連線失敗，請重新整理後再試';if(x.bad)ls.set('code','')}})();
 }
 </script>
 </body>
